@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -8,6 +8,7 @@
     <!-- ExamServer.exe를 따로 만들지 않고 서명된 dotnet 프로그램으로 실행한다.
          (Windows 스마트 앱 컨트롤이 새로 빌드된 서명 없는 .exe를 막는 경우가 있어서) -->
     <UseAppHost>false</UseAppHost>
+    <UserSecretsId>f6aedb43-f760-4225-b4b2-9150c1b14783</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

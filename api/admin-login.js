@@ -8,6 +8,7 @@
  */
 import crypto from "node:crypto";
 import { createAdminCookie, isHttpsRequest } from "./_lib/session.js";
+import { EXAM_IDS } from "./_lib/admins.js";
 
 /** 문자열 길이가 달라도 걸리는 시간이 같도록 해시로 바꿔서 비교한다. */
 function safeEqual(a, b) {
@@ -42,6 +43,6 @@ export default async function handler(req, res) {
     return;
   }
 
-  res.setHeader("Set-Cookie", createAdminCookie(isHttpsRequest(req)));
-  res.status(200).json({ ok: true });
+  res.setHeader("Set-Cookie", createAdminCookie(isHttpsRequest(req), { role: "super" }));
+  res.status(200).json({ ok: true, admin: { role: "super", name: "총괄관리자", exams: EXAM_IDS } });
 }

@@ -6,7 +6,8 @@
  * - 프론트가 보낸 값을 그대로 학교 API에 전달하지 않고, 필드를 하나씩 직접 조립한다.
  */
 import { verifyStudentLogin, fetchGradExamInfo } from "./_lib/bibleApi.js";
-import { createSessionCookie, getStudentNumFromRequest, isHttpsRequest } from "./_lib/session.js";
+import { createSessionCookie, createAdminCookie, getStudentNumFromRequest, isHttpsRequest } from "./_lib/session.js";
+import { findExamAdmin } from "./_lib/admins.js";
 
 const ALLOWED_SUBJECTS = ["user", "gradExam"];
 
@@ -38,8 +39,18 @@ export default async function handler(req, res) {
         return;
       }
 
-      res.setHeader("Set-Cookie", createSessionCookie(userNum, isHttpsRequest(req)));
-      res.status(200).json({ ok: true, studentNum: userNum, userStatus });
+      // 총괄관리자가 이 학교 계정 번호를 시험별 관리자로 등록해 두었으면 관리자 쿠키도 함께 준다.
+      const examAdmin = await findExamAdmin(userNum).catch((err) => {
+        console.error("[api/space] 관리자 확인 실패", err);
+        return null;
+      });
+      const secure = isHttpsRequest(req);
+      const cookies = [createSessionCookie(userNum, secure)];
+      if (examAdmin) cookies.push(createAdminCookie(secure, { role: "exam", adminId: examAdmin.id }));
+      res.setHeader("Set-Cookie", cookies);
+
+      const admin = examAdmin ? { role: "exam", name: examAdmin.name, exams: examAdmin.exams } : undefined;
+      res.status(200).json({ ok: true, studentNum: userNum, userStatus, admin });
       return;
     }
 

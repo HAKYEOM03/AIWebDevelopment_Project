@@ -4,7 +4,7 @@
  * 누구의 기록을 볼지는 요청이 아니라 로그인 세션(쿠키)에서만 정한다 (다른 학우 것은 조회할 수 없다).
  */
 import { getStudentNumFromRequest } from "./_lib/session.js";
-import { readYearRows, listYears, aggregateForStudent, currentYear, isMockStats } from "./_lib/statsStore.js";
+import { readYearRows, listYears, aggregateForStudent, currentYear, isMockStats, studentKey } from "./_lib/statsStore.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -22,7 +22,8 @@ export default async function handler(req, res) {
     const requestedYear = String(req.query?.year ?? "");
     const year = /^\d{4}$/.test(requestedYear) ? requestedYear : currentYear();
 
-    const [years, rows] = await Promise.all([listYears(), readYearRows(year)]);
+    // 본인 기록만 DB에서 읽는다 — 다른 학우의 기록은 읽지도 않는다.
+    const [years, rows] = await Promise.all([listYears(), readYearRows(year, { studentKey: studentKey(studentNum) })]);
     res.status(200).json({ ok: true, year, years, mock: isMockStats(), ...aggregateForStudent(rows, studentNum) });
   } catch (err) {
     console.error("[api/my-stats]", err);

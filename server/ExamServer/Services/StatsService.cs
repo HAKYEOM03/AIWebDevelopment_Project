@@ -29,7 +29,7 @@ public sealed record MyStatsResponse(
     IReadOnlyList<MySetStatDto> BySet, IReadOnlyList<MyQuestionStatDto> Questions);
 
 /// <summary>
-/// 연습문제 풀이 기록 저장 + 통계 계산. (기존 api/_lib/statsStore.js를 그대로 옮긴 것, 저장소만 구글 시트 → DB)
+/// 연습문제 풀이 기록 저장 + 통계 계산. (api/_lib/statsStore.js와 같은 계산)
 /// 학번·이름은 저장하지 않는다. "학우ID"는 학번을 서버 비밀키로 일방향 암호화한 값이라
 /// DB만 봐서는 누구인지 알 수 없고, 같은 학우의 기록끼리만 묶을 수 있다.
 /// </summary>

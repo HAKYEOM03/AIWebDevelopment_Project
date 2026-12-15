@@ -12,7 +12,8 @@ public sealed record StudentLoginResult(bool Success, string? UserNum, string? U
 /// </summary>
 public sealed class BibleApiClient(HttpClient http, IOptions<BibleApiSettings> settings, IHostEnvironment env)
 {
-    private bool UseMock => settings.Value.Mock && env.IsDevelopment();
+    /// <summary>지금 가짜 학교 API를 쓰는 중인지 (개발 환경 + BibleApi:Mock=true)</summary>
+    public bool UseMock => settings.Value.Mock && env.IsDevelopment();
 
     /// <summary>
     /// 학번/비밀번호 확인. 학교 API는 로그인 실패에도 HTTP 200을 주고

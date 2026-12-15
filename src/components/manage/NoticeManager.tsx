@@ -1,11 +1,7 @@
 import { useState, useContext } from "react";
 import { ExamDataContext } from "../../context/ExamDataContext";
 import { examInfoList } from "../../data/examInfo";
-
-const examOptions = [
-  { id: "general", name: "전체 공지" },
-  ...examInfoList.map((e) => ({ id: e.id, name: e.name })),
-];
+import { canManageExam, isSuperAdmin } from "../../utils/auth";
 
 const examLabelMap: Record<string, string> = {
   general: "전체",
@@ -16,10 +12,18 @@ const examLabelMap: Record<string, string> = {
 export default function NoticeManager() {
   const examData = useContext(ExamDataContext);
   if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
-  const { notices, addNotice, deleteNotice } = examData;
+  const { notices: allNotices, addNotice, deleteNotice } = examData;
+
+  // 전체 공지는 총괄관리자만, 시험 공지는 담당 시험만 쓰고 지울 수 있다 (서버도 같은 기준으로 다시 확인한다).
+  const canWrite = (examId: string) => (examId === "general" ? isSuperAdmin() : canManageExam(examId));
+  const examOptions = [
+    { id: "general", name: "전체 공지" },
+    ...examInfoList.map((e) => ({ id: e.id, name: e.name })),
+  ].filter((opt) => canWrite(opt.id));
+  const notices = allNotices.filter((n) => canWrite(n.examId));
 
   const [form, setForm] = useState({
-    examId: "general",
+    examId: examOptions[0]?.id ?? "general",
     title: "",
     content: "",
     important: false,

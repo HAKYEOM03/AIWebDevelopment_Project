@@ -7,7 +7,7 @@ import SettingsStatus from "../components/manage/SettingsStatus";
 import { useExamData } from "../context/ExamDataContext";
 import { quizExams } from "../data/quizExams";
 import { questionBank } from "../data/english";
-import { logoutAdmin } from "../utils/auth";
+import { logoutAdmin, canManageExam } from "../utils/auth";
 import { fetchStats, StatsData, QuestionStat } from "../api/stats";
 
 type SortKey = "rate" | "wrong";
@@ -45,7 +45,9 @@ function RateBar({ rate }: { rate: number }) {
 export default function StatsPage() {
   const navigate = useNavigate();
   const detailRef = useRef<HTMLElement>(null);
-  const [examId, setExamId] = useState("english");
+  // 시험별 관리자는 담당 시험의 탭만 보인다 (서버도 담당 시험의 통계만 내준다).
+  const myExams = quizExams.filter((e) => canManageExam(e.id));
+  const [examId, setExamId] = useState(myExams[0]?.id ?? "english");
   const [year, setYear] = useState<string | undefined>(undefined);
   const [data, setData] = useState<StatsData | null>(null);
   const [error, setError] = useState("");
@@ -55,18 +57,20 @@ export default function StatsPage() {
   const [selected, setSelected] = useState<{ part: number; set: number }>({ part: 1, set: 1 });
 
   const { isExamLocked, setExamLocked } = useExamData();
-  const currentExam = quizExams.find((e) => e.id === examId) ?? quizExams[0];
+  const currentExam = myExams.find((e) => e.id === examId) ?? myExams[0] ?? quizExams[0];
   const locked = isExamLocked(currentExam.id);
   // 풀이 기록은 지금 영어만 서버에 쌓인다. 다른 시험 탭에 영어 통계가 보이면 안 된다.
   const hasStats = currentExam.id === "english";
   const showStats = hasStats && !locked;
 
   useEffect(() => {
+    // 기록이 쌓이는 시험(지금은 영어)을 고른 경우에만 서버에 묻는다.
+    if (!hasStats) return;
     let cancelled = false;
     setLoading(true);
     setError("");
 
-    fetchStats(year).then((result) => {
+    fetchStats(year, currentExam.id).then((result) => {
       if (cancelled) return;
       if (result.status === "unauthorized") {
         // 서버가 관리자로 인정하지 않으면(세션 만료 등) 다시 로그인하게 한다.
@@ -86,7 +90,7 @@ export default function StatsPage() {
     return () => {
       cancelled = true;
     };
-  }, [year, navigate]);
+  }, [year, navigate, hasStats, currentExam.id]);
 
   const english = quizExams.find((e) => e.id === "english");
 
@@ -146,7 +150,7 @@ export default function StatsPage() {
 
         {/* 시험 탭 + 연도 선택 */}
         <div className="flex gap-3 mb-8 flex-wrap items-center">
-          {quizExams.map((exam) => (
+          {myExams.map((exam) => (
             <button
               key={exam.id}
               onClick={() => setExamId(exam.id)}
@@ -231,7 +235,7 @@ export default function StatsPage() {
 
         {showStats && data?.mock && (
           <div className="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-800 text-sm rounded-2xl px-5 py-4">
-            <span className="font-bold">개발용 예시 데이터입니다.</span> 실제 학생 기록이 아니며, 구글 시트에 연결되면
+            <span className="font-bold">개발용 예시 데이터입니다.</span> 실제 학생 기록이 아니며, DB에 연결되면
             이 표시와 함께 사라지고 실제 기록만 보입니다.
           </div>
         )}
@@ -463,7 +467,7 @@ export default function StatsPage() {
             </section>
 
             <p className="text-xs text-gray-400">
-              * 학번·이름은 기록되지 않습니다. 같은 학우의 기록을 묶기 위한 "학우ID"(학번을 복원할 수 없게 암호화한 값)만 구글 시트(연도별 탭)에 저장됩니다.
+              * 학번·이름은 기록되지 않습니다. 같은 학우의 기록을 묶기 위한 "학우ID"(학번을 복원할 수 없게 암호화한 값)만 DB에 저장되고, 2년이 지난 기록은 자동으로 삭제됩니다.
               한 번 풀고 제출한 기록만 집계됩니다.
             </p>
           </div>

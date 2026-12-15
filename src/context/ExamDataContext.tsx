@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useRef, ReactNode } fro
 import { examInfoList, InfoSection } from "../data/examInfo";
 import { quizExams } from "../data/quizExams";
 import { fetchServerSettings, saveServerSetting, SettingKey } from "../api/settings";
+import { fetchServerNotices, postServerNotice, deleteServerNotice } from "../api/notices";
 
 export interface ExamNotice {
   id: number;
@@ -27,8 +28,8 @@ interface ExamDataContextType {
   notices: ExamNotice[];
   examDates: Record<string, string>; // examId → ISO 문자열 (날짜+시간)
   introContent: Record<string, ExamIntroContent>;
-  addNotice: (notice: Omit<ExamNotice, "id">) => void;
-  deleteNotice: (id: number) => void;
+  addNotice: (notice: Omit<ExamNotice, "id">) => Promise<void>;
+  deleteNotice: (id: number) => Promise<void>;
   updateExamDate: (examId: string, isoDate: string) => void;
   updateIntroContent: (examId: string, content: ExamIntroContent) => void;
   /** 시험 잠금 — 소개·문제·현황을 "준비중"으로 막는다 */
@@ -91,6 +92,8 @@ function loadLocks(key: string): Record<string, boolean> {
 }
 
 export function ExamDataProvider({ children }: { children: ReactNode }) {
+  // 서버 저장 실패 안내 (설정·공지 공통)
+  const [settingsError, setSettingsError] = useState<string | null>(null);
   const [notices, setNotices] = useState<ExamNotice[]>(() => {
     try {
       const stored = localStorage.getItem("exam_notices");
@@ -143,18 +146,56 @@ export function ExamDataProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("exam_intro_content", JSON.stringify(introContent));
   }, [introContent]);
 
-  const addNotice = (notice: Omit<ExamNotice, "id">) => {
-    setNotices((prev) => [{ ...notice, id: Date.now() }, ...prev]);
+  /* ---------------- 공지사항 (서버가 있으면 DB, 없으면 이 브라우저) ---------------- */
+
+  const noticesFromServer = useRef(false);
+
+  const reloadServerNotices = async () => {
+    const list = await fetchServerNotices();
+    if (list) setNotices(list);
   };
 
-  const deleteNotice = (id: number) => {
-    setNotices((prev) => prev.filter((n) => n.id !== id));
+  const addNotice = async (notice: Omit<ExamNotice, "id">) => {
+    if (!noticesFromServer.current) {
+      setNotices((prev) => [{ ...notice, id: Date.now() }, ...prev]);
+      return;
+    }
+    const error = await postServerNotice({
+      examId: notice.examId,
+      title: notice.title,
+      content: notice.content,
+      important: notice.important,
+    });
+    if (error) setSettingsError(error);
+    await reloadServerNotices();
   };
 
-  /* ---------------- 서버 저장 (ASP.NET /api/settings가 있을 때) ---------------- */
+  const deleteNotice = async (id: number) => {
+    if (!noticesFromServer.current) {
+      setNotices((prev) => prev.filter((n) => n.id !== id));
+      return;
+    }
+    const error = await deleteServerNotice(id);
+    if (error) setSettingsError(error);
+    await reloadServerNotices();
+  };
+
+  // 처음 한 번 서버 공지를 읽는다. 서버가 있으면 서버 공지가 기준이 된다.
+  useEffect(() => {
+    let cancelled = false;
+    fetchServerNotices().then((list) => {
+      if (cancelled || !list) return;
+      noticesFromServer.current = true;
+      setNotices(list);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  /* ---------------- 서버 저장 (/api/settings가 있을 때) ---------------- */
 
   const [settingsSource, setSettingsSource] = useState<"server" | "local">("local");
-  const [settingsError, setSettingsError] = useState<string | null>(null);
 
   // 렌더 사이에도 항상 최신 값을 알기 위한 참조 (빠르게 연달아 바꿔도 마지막 값이 저장되게)
   const latest = useRef({ examLocks, ddayLocks, examDates, introContent });

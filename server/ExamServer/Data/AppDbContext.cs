@@ -4,7 +4,7 @@ namespace ExamServer.Data;
 
 /// <summary>
 /// 풀이 기록 한 줄 = "한 번의 풀이(시도)에서 한 파트·세트" 묶음.
-/// 기존 구글 시트의 한 행과 같은 모양이라, 시트 데이터를 그대로 옮겨 올 수도 있다.
+/// Vercel(api/_lib/db.js)이 Neon DB에 만드는 표와 같은 모양이라, 그 기록을 그대로 옮겨 올 수 있다.
 /// 학번은 저장하지 않고 학번을 일방향 암호화한 학우ID(StudentKey)만 남긴다.
 /// </summary>
 public sealed class PracticeRecord

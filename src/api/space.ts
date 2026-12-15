@@ -4,8 +4,12 @@
  * — 그건 서버(api/_lib/bibleApi.js)에만 있고, 프론트는 우리 자체 백엔드만 호출한다.
  */
 
+import type { AdminInfo } from "../utils/auth";
+
 export interface StudentLoginResult {
   ok: boolean;
+  /** 총괄관리자가 이 학교 계정을 시험별 관리자로 등록해 두었으면 담당 시험 정보 */
+  admin?: AdminInfo;
   studentNum?: string;
   userStatus?: string;
   error?: string;

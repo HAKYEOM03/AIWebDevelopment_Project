@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
-import { loginAdmin } from "../utils/auth";
+import { loginAdmin, setAdminSession } from "../utils/auth";
 import { loginStudent } from "../api/space";
 import { useStudentAuth } from "../context/StudentAuthContext";
 
 /**
  * 통합 로그인 페이지.
  * 같은 아이디/비밀번호 입력창 하나로:
- * 1) 먼저 관리자 계정인지 서버에서 확인
- * 2) 아니면 학교 API로 학번 로그인 시도
+ * 1) 먼저 총괄관리자 계정인지 서버에서 확인
+ * 2) 아니면 학교 API로 학번 로그인 시도 — 총괄관리자가 등록한 번호면 시험별 관리자 화면으로 간다
  * 둘 다 실패하면 에러 표시.
  * 로그인 성공하면 바로 홈으로 이동 — 졸업 시험 결과는 네비게이션의 학번을 눌러서 확인.
  */
@@ -43,6 +43,11 @@ export default function LoginPage() {
       }
 
       await refresh();
+      if (loginResult.admin) {
+        setAdminSession(loginResult.admin);
+        navigate("/manage");
+        return;
+      }
       navigate("/");
     } catch {
       setError("서버와 통신 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");

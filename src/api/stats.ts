@@ -1,6 +1,6 @@
 /**
  * 연습문제 통계(/api/stats, /api/my-stats, /api/stats-record) 호출 전용 모듈.
- * 구글 시트 접근은 서버만 하고, 프론트는 우리 서버만 호출한다.
+ * DB 접근은 서버만 하고, 프론트는 우리 서버만 호출한다.
  */
 import { isDevTestAdmin } from "../utils/auth";
 import { isDevTestStudent } from "./space";
@@ -165,7 +165,7 @@ function emptyDemoStats(year: string): StatsData {
   return { mock: true, year, years: [year], participants: 0, totalAttempts: 0, totalAnswers: 0, totalWrong: 0, totalRate: 0, bySet: [], questions: [] };
 }
 
-export async function fetchStats(year?: string): Promise<ApiResult<StatsData>> {
+export async function fetchStats(year?: string, exam = "english"): Promise<ApiResult<StatsData>> {
   // import.meta.env.DEV를 직접 적어야 배포 빌드에서 이 분기(와 데모 데이터 코드)가 통째로 제거된다.
   if (import.meta.env.DEV && isDevTestAdmin()) {
     const demoYear = year ?? String(new Date().getFullYear());
@@ -173,7 +173,8 @@ export async function fetchStats(year?: string): Promise<ApiResult<StatsData>> {
     const demoOff = import.meta.env.VITE_DEV_STATS_DEMO === "false";
     return { status: "ok", data: demoOff ? emptyDemoStats(demoYear) : demoStats(demoYear) };
   }
-  return getJson<StatsData>(withYear("/api/stats", year), "통계를 불러오지 못했습니다.");
+  const path = `${withYear("/api/stats", year)}${year ? "&" : "?"}exam=${encodeURIComponent(exam)}`;
+  return getJson<StatsData>(path, "통계를 불러오지 못했습니다.");
 }
 
 /* ---------------- 내 통계 (학생) ---------------- */

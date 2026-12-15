@@ -107,17 +107,25 @@ export function getStudentNumFromRequest(req) {
 
 /* ---------------- 관리자 ---------------- */
 
-export function createAdminCookie(secure = true) {
-  const token = createToken({ purpose: "admin" }, ADMIN_TTL_MS);
+/**
+ * 관리자 쿠키. role "super"는 총괄관리자(환경변수 계정),
+ * role "exam"은 시험별 관리자(adminId = 학교 계정 번호 — 담당 시험은 요청마다 DB에서 다시 확인한다).
+ */
+export function createAdminCookie(secure = true, { role = "super", adminId } = {}) {
+  const token = createToken({ purpose: "admin", role, adminId }, ADMIN_TTL_MS);
   return buildCookie(ADMIN_COOKIE, token, ADMIN_TTL_MS / 1000, secure);
+}
+
+/** 검증된 관리자 쿠키 내용 { role, adminId } 또는 null. 예전 쿠키(role 없음)는 총괄관리자로 본다. */
+export function readAdminSession(req) {
+  const payload = readToken(req, ADMIN_COOKIE);
+  if (!payload || payload.purpose !== "admin") return null;
+  return payload.role === "exam" && payload.adminId
+    ? { role: "exam", adminId: payload.adminId }
+    : { role: "super" };
 }
 
 export function clearAdminCookie(secure = true) {
   return buildCookie(ADMIN_COOKIE, "", 0, secure);
 }
 
-/** 이 요청이 서버가 인정한 관리자 세션을 갖고 있는지 */
-export function isAdminRequest(req) {
-  const payload = readToken(req, ADMIN_COOKIE);
-  return Boolean(payload && payload.purpose === "admin");
-}

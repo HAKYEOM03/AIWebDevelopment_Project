@@ -1,6 +1,10 @@
 import { useState, useContext, useEffect } from "react";
 import { ExamDataContext, ExamIntroContent } from "../../context/ExamDataContext";
-import { examInfoList } from "../../data/examInfo";
+import { examInfoList as allExams } from "../../data/examInfo";
+import { canManageExam } from "../../utils/auth";
+
+// 로그인한 관리자가 담당하는 시험만 다룬다 (로그인 뒤에 계산해야 하므로 화면을 그릴 때마다 구한다).
+const managedExams = () => allExams.filter((e) => canManageExam(e.id));
 import { getColorSet } from "../../utils/colorMap";
 import LockedExamCard from "../common/LockedExamCard";
 import LockBar from "./LockBar";
@@ -15,6 +19,7 @@ function cloneContent(content: ExamIntroContent): ExamIntroContent {
 
 /** 졸업 시험별 소개 내용(신청기간·장소·준비물·상세안내 등)을 추가/수정/삭제하는 관리 컴포넌트 */
 export default function IntroContentManager() {
+  const examInfoList = managedExams();
   const examData = useContext(ExamDataContext);
   if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
   const { introContent, updateIntroContent, isExamLocked, setExamLocked } = examData;
