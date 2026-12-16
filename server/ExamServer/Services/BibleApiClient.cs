@@ -112,12 +112,12 @@ public sealed class BibleApiClient(HttpClient http, IOptions<BibleApiSettings> s
 
 /// <summary>
 /// 개발용 가짜 학교 API (BibleApi:Mock=true + Development 환경에서만).
-/// 테스트 계정: 202200001/test1234 (신청 이력 4건), 202300002/test1234 (이력 없음), user123/user123 (이력 4건)
+/// 테스트 계정: test123/test123 (신청 이력 4건). 실제 학번(숫자)과 겹치지 않는 이름이다.
 /// 그 외에는 실제 API처럼 userNum "000000000"(로그인 실패)으로 응답한다.
 /// </summary>
 internal static class MockBibleApi
 {
-    private const string DefaultPassword = "test1234";
+    private const string TestPassword = "test123";
 
     private const string History = """
         [
@@ -130,12 +130,8 @@ internal static class MockBibleApi
 
     private static readonly Dictionary<string, string> Students = new()
     {
-        ["202200001"] = History,
-        ["202300002"] = "[]",
-        ["user123"] = History,
+        ["test123"] = History,
     };
-
-    private static readonly Dictionary<string, string> Passwords = new() { ["user123"] = "user123" };
 
     public static JsonDocument Handle(Dictionary<string, string> body)
     {
@@ -145,8 +141,7 @@ internal static class MockBibleApi
         {
             body.TryGetValue("keyA", out var id);
             body.TryGetValue("keyB", out var password);
-            var expected = id is not null && Passwords.TryGetValue(id, out var p) ? p : DefaultPassword;
-            var ok = id is not null && Students.ContainsKey(id) && password == expected;
+            var ok = id is not null && Students.ContainsKey(id) && password == TestPassword;
             var record = ok
                 ? new { userNum = id, userStatus = "10" }
                 : new { userNum = (string?)"000000000", userStatus = "00" };

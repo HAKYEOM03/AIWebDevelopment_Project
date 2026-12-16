@@ -5,6 +5,8 @@
  * 이 파일에는 정답이 없다. 브라우저에는 "어떤 관리 화면을 보여줄지"(역할·담당 시험)만 남기고,
  * 실제 데이터와 저장은 서버가 발급한 관리자 쿠키로 매번 다시 확인한다.
  */
+import { requestApi } from "../api/space";
+
 const STORAGE_KEY = "kbu_admin_auth";
 const INFO_KEY = "kbu_admin_info";
 const DEV_ADMIN_KEY = "kbu_dev_admin";
@@ -21,7 +23,7 @@ export interface AdminInfo {
 
 const SUPER_INFO: AdminInfo = { role: "super", name: "총괄관리자", exams: ALL_EXAMS };
 
-// 로컬 개발 전용 테스트 관리자 (admin123 / admin123) — 총괄관리자로 취급한다.
+// 로컬 개발 전용 테스트 관리자 (admintest / admintest) — 총괄관리자로 취급한다.
 // .env.local에 VITE_DEV_TEST_ACCOUNTS=true가 있고 개발 서버일 때만 통하고, 배포 빌드에서는 코드가 제거된다.
 const DEV_TEST = import.meta.env.DEV && import.meta.env.VITE_DEV_TEST_ACCOUNTS === "true";
 
@@ -33,28 +35,28 @@ export function setAdminSession(info: AdminInfo): void {
 
 /** 총괄관리자 로그인 (환경변수 계정). 아니면 false — 로그인 화면은 이어서 학교 계정 로그인을 시도한다. */
 export async function loginAdmin(id: string, pw: string): Promise<boolean> {
-  if (DEV_TEST && id === "admin123" && pw === "admin123") {
+  const res = await requestApi("/api/admin-login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, password: pw }),
+  });
+
+  if (res) {
+    // 서버가 응답했으면 서버 판단을 따른다. 실패하면 관리자가 아닌 것으로 보고 학생 로그인으로 넘어간다.
+    if (!res.ok) return false;
+    const body: { admin?: AdminInfo } | null = await res.json().catch(() => null);
+    sessionStorage.removeItem(DEV_ADMIN_KEY);
+    setAdminSession(body?.admin ?? SUPER_INFO);
+    return true;
+  }
+
+  // API 서버가 없을 때만 화면 전용 테스트 관리자를 허용한다.
+  if (DEV_TEST && id === "admintest" && pw === "admintest") {
     setAdminSession(SUPER_INFO);
     sessionStorage.setItem(DEV_ADMIN_KEY, "true");
     return true;
   }
-
-  let body: { admin?: AdminInfo } | null = null;
-  try {
-    const res = await fetch("/api/admin-login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, password: pw }),
-    });
-    if (!res.ok) return false;
-    body = await res.json().catch(() => null);
-  } catch {
-    // 서버(api/)가 없는 환경이거나 네트워크 오류 — 관리자가 아닌 것으로 보고 학생 로그인으로 넘어간다.
-    return false;
-  }
-
-  setAdminSession(body?.admin ?? SUPER_INFO);
-  return true;
+  return false;
 }
 
 export function logoutAdmin(): void {

@@ -10,3 +10,11 @@ dist/
 
 # .env.local.example은 실제 비밀값이 없는 안내용 파일이라 예외로 GitHub에 올림
 !.env.local.example
+
+# scripts/local-api.mjs가 저장하는 개발용 풀이 기록
+.local-data/
+
+# 개발 도구의 개인 설정 파일은 GitHub에 올리지 않음
+.claude/
+CLAUDE.md
+CLAUDE.local.md

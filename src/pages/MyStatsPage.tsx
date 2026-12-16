@@ -127,7 +127,7 @@ export default function MyStatsPage() {
 
         {data?.mock && (
           <div className="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-800 text-sm rounded-2xl px-5 py-4">
-            <span className="font-bold">개발용 예시 데이터입니다.</span> 실제 풀이 기록이 아니에요.
+            <span className="font-bold">개발용 화면입니다.</span> 예시 또는 이 컴퓨터의 시험 기록이며, 실제 서비스 기록이 아니에요.
           </div>
         )}
 

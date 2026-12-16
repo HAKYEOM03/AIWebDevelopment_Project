@@ -34,8 +34,8 @@ dotnet run
 - **DB:** `exam-dev.db`(SQLite) 파일을 자동으로 만들어 씁니다. 설치할 것이 없습니다.
 - **학교 API:** 실제 서버 대신 가짜 응답을 씁니다 (`BibleApi:Mock`).
 - **테스트 계정:**
-  - 학생: `202200001` / `test1234` (졸업시험 이력 있음), `202300002` / `test1234` (이력 없음)
-  - 관리자: `devadmin` / `devadmin1234`
+  - 학생: `test123` / `test123` (졸업시험 이력 있음)
+  - 관리자: `admintest` / `admintest`
 
 **2. 화면이 이 서버를 쓰게 하기**
 프로젝트 맨 위 폴더의 `.env.local`에 한 줄을 추가합니다.
@@ -49,7 +49,7 @@ npm run dev
 ```
 
 **참고**
-- `.env.local`에 `VITE_DEV_TEST_ACCOUNTS=true`가 있으면 `user123`·`admin123`은 서버를 거치지 않는 화면 전용 테스트 계정입니다. 서버까지 확인하려면 위의 테스트 계정을 쓰세요.
+- `.env.local`에 `VITE_DEV_TEST_ACCOUNTS=true`가 있으면 `test123`·`admintest`는 서버가 없을 때만 쓰이는 화면 전용 테스트 계정입니다. 서버까지 확인하려면 위의 테스트 계정을 쓰세요.
 - 개발용 DB를 처음 상태로 되돌리려면 서버를 끄고 `exam-dev.db*` 파일을 지우면 됩니다.
 
 ## 실제 학번으로 로그인하기 (내 컴퓨터)

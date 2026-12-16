@@ -68,7 +68,7 @@ public static class AuthEndpoints
                     throttle.RecordFailure(throttleKey);
                     // 개발용 가짜 학교 API에서는 실제 학번이 통하지 않는다 — 헷갈리지 않게 이유를 알려준다.
                     return Error(StatusCodes.Status401Unauthorized, bible.UseMock
-                        ? "학번 또는 비밀번호가 올바르지 않습니다. (개발용 가짜 학교 API 사용 중이라 테스트 학번 202200001 / test1234만 로그인됩니다. 실제 학번은 server/README.md의 '실제 학번으로 로그인하기'를 보세요.)"
+                        ? "학번 또는 비밀번호가 올바르지 않습니다. (개발용 가짜 학교 API 사용 중이라 테스트 계정 test123 / test123만 로그인됩니다. 실제 학번은 server/README.md의 '실제 학번으로 로그인하기'를 보세요.)"
                         : "학번 또는 비밀번호가 올바르지 않습니다.");
                 }
 

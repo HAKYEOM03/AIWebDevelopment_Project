@@ -211,7 +211,7 @@ export interface MyStatsData {
   questions: MyQuestionStat[];
 }
 
-/** 개발용 테스트 학생(user123)이 화면을 확인할 수 있도록 만든 데모 데이터 (Part 1·2의 일부 세트만 푼 상태). 배포 빌드에서는 제거된다. */
+/** 개발용 테스트 학생(test123)이 화면을 확인할 수 있도록 만든 데모 데이터 (Part 1·2의 일부 세트만 푼 상태). 배포 빌드에서는 제거된다. */
 function demoMyStats(year: string): MyStatsData {
   const random = seededRandom(1234);
   const questions: MyQuestionStat[] = [];
