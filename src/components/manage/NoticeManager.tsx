@@ -1,7 +1,8 @@
-import { useState, useContext } from "react";
-import { ExamDataContext } from "../../context/ExamDataContext";
+import { useState } from "react";
+import { useExamData } from "../../context/ExamDataContext";
 import { examInfoList } from "../../data/examInfo";
 import { canManageExam, isSuperAdmin } from "../../utils/auth";
+import { INPUT_CLASS } from "../common/formStyles";
 
 const examLabelMap: Record<string, string> = {
   general: "전체",
@@ -10,8 +11,7 @@ const examLabelMap: Record<string, string> = {
 
 /** 공지사항을 작성/삭제하면 홈 공지 목록에 즉시 반영되는 관리 컴포넌트 */
 export default function NoticeManager() {
-  const examData = useContext(ExamDataContext);
-  if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
+  const examData = useExamData();
   const { notices: allNotices, addNotice, deleteNotice } = examData;
 
   // 전체 공지는 총괄관리자만, 시험 공지는 담당 시험만 쓰고 지울 수 있다 (서버도 같은 기준으로 다시 확인한다).
@@ -69,7 +69,7 @@ export default function NoticeManager() {
         </div>
 
         <input
-          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className={INPUT_CLASS}
           placeholder="공지 제목을 입력하세요"
           value={form.title}
           onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}

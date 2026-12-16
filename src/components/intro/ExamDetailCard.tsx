@@ -1,8 +1,8 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ExamInfo } from "../../data/examInfo";
 import { getColorSet } from "../../utils/colorMap";
-import { ExamDataContext } from "../../context/ExamDataContext";
+import { useExamData } from "../../context/ExamDataContext";
 import CountdownTimer from "../home/CountdownTimer";
 import RegistrationStatus from "./RegistrationStatus";
 import NoticeSection from "../exam-detail/NoticeSection";
@@ -11,8 +11,7 @@ import InfoSectionCard from "../exam-detail/InfoSectionCard";
 /** 개별 탭 선택 시 상세 카드 (공지사항 포함, 입력은 관리 페이지에서) */
 export default function ExamDetailCard({ exam }: { exam: ExamInfo }) {
   const navigate = useNavigate();
-  const examData = useContext(ExamDataContext);
-  if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
+  const examData = useExamData();
   const { examDates, isDdayLocked } = examData;
   const c = getColorSet(exam.color);
   // 관리 페이지에서 설정한 날짜가 있으면 우선 사용

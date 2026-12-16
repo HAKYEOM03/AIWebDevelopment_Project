@@ -1,19 +1,11 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Question } from "../data/english/types";
 import WrongAnswerHeader from "../components/wrong-answer/WrongAnswerHeader";
 import WrongAnswerCard from "../components/wrong-answer/WrongAnswerCard";
-
-interface WrongState {
-  examId: string;
-  part: string;
-  set: string;
-  questions: Question[];
-  answers: (string | null)[];
-  wrongQuestions: Question[];
-}
+import { examLabel } from "../utils/examLabels";
+import { ResultState } from "../utils/resultState";
 
 export default function WrongAnswerPage() {
-  const { state } = useLocation() as { state: WrongState };
+  const { state } = useLocation() as { state: ResultState };
   const navigate = useNavigate();
 
   if (!state) {
@@ -28,9 +20,6 @@ export default function WrongAnswerPage() {
   questions.forEach((q, i) => answerMap.set(q.id, answers[i]));
 
   const setLabel = set === "all" ? "전체 문제" : `Set ${set}`;
-  const examLabel =
-    examId === "english" ? "영어 졸업 시험" :
-    examId === "bible" ? "성경 졸업 시험" : "컴퓨터 졸업 시험";
 
   /** 틀린 문제만 다시 풀기 */
   const handleRetryWrongOnly = () => {
@@ -43,7 +32,7 @@ export default function WrongAnswerPage() {
     <div className="min-h-screen bg-gray-50">
       {/* 상단 헤더 */}
       <WrongAnswerHeader
-        examLabel={examLabel}
+        examLabel={examLabel(examId)}
         onBackClick={() => navigate("/quiz")}
       />
 

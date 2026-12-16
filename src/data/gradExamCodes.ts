@@ -22,10 +22,6 @@ export function getTestItemInfo(code?: string): TestItemInfo {
   return TEST_ITEM_LABELS[code] ?? { label: `코드 ${code} (미확인)` };
 }
 
-export function getTestItemLabel(code?: string): string {
-  return getTestItemInfo(code).label;
-}
-
 /** 합격여부 코드 — 1: 합격, 0: 불합격 (2026-08-07 확인 완료) */
 export const PASS_FAIL_LABELS: Record<string, string> = {
   "1": "합격",

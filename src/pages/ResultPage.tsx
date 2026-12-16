@@ -1,17 +1,9 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Question } from "../data/english/types";
 import ScoreCard from "../components/result/ScoreCard";
 import ResultActionButtons from "../components/result/ResultActionButtons";
 import QuestionResults from "../components/result/QuestionResults";
-
-interface ResultState {
-  examId: string;
-  part: string;
-  set: string;
-  questions: Question[];
-  answers: (string | null)[];
-  wrongQuestions: Question[];
-}
+import { examLabel, partTitle } from "../utils/examLabels";
+import { ResultState } from "../utils/resultState";
 
 export default function ResultPage() {
   const { state } = useLocation() as { state: ResultState };
@@ -30,23 +22,12 @@ export default function ResultPage() {
 
   const partNum = Number(part);
   const isTestMode = set === "test";
-  const partLabel =
-    partNum === 0 ? "LC 전체 문제 Test" :
-    partNum === -1 ? "RC 전체 문제 Test" :
-    partNum === -2 ? "LCRC 전체 문제 Test" :
-    partNum === 1 ? "사진 묘사 (Photographs)" :
-    partNum === 2 ? "질의 응답 (Question-Response)" :
-    partNum === 3 ? "짧은 대화 (Short Conversations)" :
-    partNum === 4 ? "짧은 담화 (Short Talks)" :
-    partNum === 5 ? "단문 빈칸 채우기 (Incomplete Sentences)" :
-    partNum === 6 ? "장문 빈칸 채우기 (Text Completion)" :
-    partNum === 7 ? "독해 (Reading Comprehension)" : `Part ${part}`;
   const setLabel = isTestMode
     ? (partNum === -2 ? "LCRC 랜덤 100문제" : partNum === 0 || partNum === -1 ? "종합 랜덤 100문제" : `랜덤 15문제`)
     : set === "all" ? "전체 문제" : `Set ${set}`;
-  const examLabel =
-    examId === "english" ? "영어 졸업 시험" :
-    examId === "bible" ? "성경 졸업 시험" : "컴퓨터 졸업 시험";
+
+  const quizPath = `/quiz/${examId}/${part}/${set}`;
+  const goNextPart = () => navigate(partNum >= 1 && partNum < 7 ? `/quiz/${examId}/${partNum + 1}/1` : "/quiz");
 
   return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
@@ -54,7 +35,7 @@ export default function ResultPage() {
         {/* 상단 뱃지 */}
         <div className="flex justify-center gap-2 mb-5">
           <span className="bg-blue-600 text-white text-sm font-bold px-5 py-2 rounded-full">
-            {examLabel}
+            {examLabel(examId)}
           </span>
           {isTestMode && (
             <span className="bg-purple-600 text-white text-sm font-bold px-5 py-2 rounded-full">
@@ -67,8 +48,8 @@ export default function ResultPage() {
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-gray-900">
             {isTestMode
-              ? (partNum <= 0 ? partLabel : `Part ${part} Set Test`)
-              : `Part ${part}: ${partLabel}`}
+              ? (partNum <= 0 ? partTitle(part) : `Part ${part} Set Test`)
+              : `Part ${part}: ${partTitle(part)}`}
           </h1>
           <p className="text-sm text-gray-400 mt-1">{setLabel}</p>
         </div>
@@ -83,25 +64,14 @@ export default function ResultPage() {
           <ResultActionButtons
             part={part}
             wrongQuestionsCount={wrongQuestions.length}
-            onRetry={() => navigate(`/quiz/${examId}/${part}/${set}`)}
+            onRetry={() => navigate(quizPath)}
             onRetryWrongOnly={() =>
-              navigate(`/quiz/${examId}/${part}/${set}`, {
+              navigate(quizPath, {
                 state: { retryWrongOnly: true, wrongQuestionIds: wrongQuestions.map((q) => q.id) },
               })
             }
-            onWrongAnswers={() =>
-              navigate("/wrong-answers", {
-                state: { examId, part, set, questions, answers, wrongQuestions },
-              })
-            }
-            onNextPart={() => {
-              const nextPart = partNum >= 1 && partNum < 7 ? partNum + 1 : null;
-              if (nextPart) {
-                navigate(`/quiz/${examId}/${nextPart}/1`);
-              } else {
-                navigate("/quiz");
-              }
-            }}
+            onWrongAnswers={() => navigate("/wrong-answers", { state })}
+            onNextPart={goNextPart}
           />
         </div>
 

@@ -7,22 +7,23 @@
 import { isDatabaseConfigured } from "../_lib/db.js";
 import { validateSetting, writeSetting, readSettings } from "../_lib/settingsStore.js";
 import { getAdmin } from "../_lib/admins.js";
+import { fail, serverError } from "../_lib/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "PUT") {
-    res.status(405).json({ ok: false, error: "PUT 요청만 지원합니다." });
+    fail(res, 405, "PUT 요청만 지원합니다.");
     return;
   }
 
   if (!isDatabaseConfigured()) {
-    res.status(503).json({ ok: false, error: "DB가 연결되지 않았습니다." });
+    fail(res, 503, "DB가 연결되지 않았습니다.");
     return;
   }
 
   try {
     const admin = await getAdmin(req);
     if (!admin) {
-      res.status(401).json({ ok: false, error: "관리자 로그인이 필요합니다." });
+      fail(res, 401, "관리자 로그인이 필요합니다.");
       return;
     }
 
@@ -30,14 +31,14 @@ export default async function handler(req, res) {
     const value = req.body;
     const error = validateSetting(key, value);
     if (error) {
-      res.status(400).json({ ok: false, error });
+      fail(res, 400, error);
       return;
     }
 
     let toSave = value;
     if (admin.role !== "super") {
       if (!Object.keys(value).some((examId) => admin.exams.includes(examId))) {
-        res.status(403).json({ ok: false, error: "담당 시험의 설정만 바꿀 수 있습니다." });
+        fail(res, 403, "담당 시험의 설정만 바꿀 수 있습니다.");
         return;
       }
       const current = (await readSettings())[key] ?? {};
@@ -48,8 +49,6 @@ export default async function handler(req, res) {
     await writeSetting(key, toSave);
     res.status(200).json({ ok: true });
   } catch (err) {
-    console.error("[api/settings/key]", err);
-    const debug = process.env.VERCEL_ENV !== "production" ? err.message : undefined;
-    res.status(502).json({ ok: false, error: "설정을 저장하는 중 오류가 발생했습니다.", debug });
+    serverError(res, "api/settings/key", "설정을 저장하는 중 오류가 발생했습니다.", err);
   }
 }

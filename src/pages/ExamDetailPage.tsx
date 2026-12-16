@@ -1,4 +1,3 @@
-import { useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
 import { getColorSet } from "../utils/colorMap";
@@ -6,15 +5,14 @@ import ExamBasicInfo from "../components/exam-detail/ExamBasicInfo";
 import InfoSectionCard from "../components/exam-detail/InfoSectionCard";
 import NoticeSection from "../components/exam-detail/NoticeSection";
 import CountdownTimer from "../components/home/CountdownTimer";
-import { ExamDataContext } from "../context/ExamDataContext";
+import { useExamData } from "../context/ExamDataContext";
 import { useEffectiveExamList } from "../hooks/useEffectiveExamList";
 import LockedExamCard from "../components/common/LockedExamCard";
 
 export default function ExamDetailPage() {
   const { examId } = useParams<{ examId: string }>();
   const navigate = useNavigate();
-  const examData = useContext(ExamDataContext);
-  if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
+  const examData = useExamData();
   const { examDates, isExamLocked, isDdayLocked } = examData;
   const examInfoList = useEffectiveExamList();
 

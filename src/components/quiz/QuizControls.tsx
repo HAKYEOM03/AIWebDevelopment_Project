@@ -1,4 +1,4 @@
-import { ExamMode } from "../../pages/QuizPage";
+import { ExamMode } from "../../hooks/useExamSession";
 
 interface QuizControlsProps {
   mode: ExamMode;

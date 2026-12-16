@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef, useContext } from "react";
+import { useState, useEffect, useRef } from "react";
 import Navbar from "../components/layout/Navbar";
 import DDayPanel from "../components/home/DDayPanel";
 import Carousel from "../components/home/Carousel";
 import NoticeBoard from "../components/home/NoticeBoard";
 import { slides } from "../data/homeSlides";
 import { examInfoList, notices as staticNotices } from "../data/examInfo";
-import { ExamDataContext } from "../context/ExamDataContext";
+import { useExamData } from "../context/ExamDataContext";
 
 export default function HomePage() {
   const [current, setCurrent] = useState(0);
@@ -32,8 +32,7 @@ export default function HomePage() {
     startAuto();
   };
 
-  const examData = useContext(ExamDataContext);
-  if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
+  const examData = useExamData();
   const { notices: dynamicNotices, examDates } = examData;
 
   const allNotices = [

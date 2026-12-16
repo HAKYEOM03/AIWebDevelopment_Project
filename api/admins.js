@@ -8,17 +8,18 @@
  */
 import { isDatabaseConfigured } from "./_lib/db.js";
 import { getAdmin, listExamAdmins, validateExamAdmin, saveExamAdmin, deleteExamAdmin } from "./_lib/admins.js";
+import { fail, serverError } from "./_lib/http.js";
 
 export default async function handler(req, res) {
   if (!["GET", "POST", "DELETE"].includes(req.method)) {
-    res.status(405).json({ ok: false, error: "지원하지 않는 요청입니다." });
+    fail(res, 405, "지원하지 않는 요청입니다.");
     return;
   }
 
   try {
     const admin = await getAdmin(req);
     if (!admin) {
-      res.status(401).json({ ok: false, error: "관리자 로그인이 필요합니다." });
+      fail(res, 401, "관리자 로그인이 필요합니다.");
       return;
     }
 
@@ -28,12 +29,12 @@ export default async function handler(req, res) {
     }
 
     if (admin.role !== "super") {
-      res.status(403).json({ ok: false, error: "총괄관리자만 관리자를 관리할 수 있습니다." });
+      fail(res, 403, "총괄관리자만 관리자를 관리할 수 있습니다.");
       return;
     }
 
     if (!isDatabaseConfigured()) {
-      res.status(503).json({ ok: false, error: "DB가 연결되지 않았습니다." });
+      fail(res, 503, "DB가 연결되지 않았습니다.");
       return;
     }
 
@@ -46,7 +47,7 @@ export default async function handler(req, res) {
       const body = req.body ?? {};
       const error = validateExamAdmin(body);
       if (error) {
-        res.status(400).json({ ok: false, error });
+        fail(res, 400, error);
         return;
       }
       await saveExamAdmin(body);
@@ -58,8 +59,6 @@ export default async function handler(req, res) {
     const removed = await deleteExamAdmin(String(req.query?.id ?? ""));
     res.status(removed ? 200 : 404).json(removed ? { ok: true } : { ok: false, error: "등록되지 않은 관리자입니다." });
   } catch (err) {
-    console.error("[api/admins]", err);
-    const debug = process.env.VERCEL_ENV !== "production" ? err.message : undefined;
-    res.status(502).json({ ok: false, error: "관리자 정보를 처리하는 중 오류가 발생했습니다.", debug });
+    serverError(res, "api/admins", "관리자 정보를 처리하는 중 오류가 발생했습니다.", err);
   }
 }

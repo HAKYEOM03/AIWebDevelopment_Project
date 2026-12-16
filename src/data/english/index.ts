@@ -30,11 +30,6 @@ import part7Set3 from "./part7_set3";
 
 import { Question } from "./types";
 
-/** LC(사진묘사/질문응답/대화내용/지문내용) 파트 번호 */
-export const LC_PARTS = [1, 2, 3, 4];
-/** RC(문법/어휘·독해) 파트 번호 */
-export const RC_PARTS = [5, 6, 7];
-
 export const questionBank: Record<number, Record<number, Question[]>> = {
   1: { 1: part1Set1, 2: part1Set2, 3: part1Set3 },
   2: { 1: part2Set1, 2: part2Set2, 3: part2Set3 },

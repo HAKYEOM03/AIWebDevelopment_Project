@@ -1,13 +1,12 @@
-import { useContext, useState } from "react";
-import { ExamDataContext, ExamNotice } from "../../context/ExamDataContext";
+import { useState } from "react";
+import { ExamNotice, useExamData } from "../../context/ExamDataContext";
 
 interface NoticeSectionProps {
   examId: string;
 }
 
 export default function NoticeSection({ examId }: NoticeSectionProps) {
-  const examData = useContext(ExamDataContext);
-  if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
+  const examData = useExamData();
   const { notices } = examData;
 
   const examNotices = notices.filter((n) => n.examId === examId);

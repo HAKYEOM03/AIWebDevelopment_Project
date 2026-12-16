@@ -8,16 +8,17 @@
  */
 import { getStudentNumFromRequest } from "./_lib/session.js";
 import { buildRows, appendResultRows } from "./_lib/statsStore.js";
+import { fail, serverError } from "./_lib/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    res.status(405).json({ ok: false, error: "POST 요청만 지원합니다." });
+    fail(res, 405, "POST 요청만 지원합니다.");
     return;
   }
 
   const studentNum = getStudentNumFromRequest(req);
   if (!studentNum) {
-    res.status(401).json({ ok: false, error: "로그인이 필요합니다." });
+    fail(res, 401, "로그인이 필요합니다.");
     return;
   }
 
@@ -31,8 +32,6 @@ export default async function handler(req, res) {
     await appendResultRows(built.rows, built.year, built.recordedAt);
     res.status(200).json({ ok: true, count: built.rows.length });
   } catch (err) {
-    console.error("[api/stats-record]", err);
-    const debug = process.env.VERCEL_ENV !== "production" ? err.message : undefined;
-    res.status(502).json({ ok: false, error: "통계 기록 중 오류가 발생했습니다.", debug });
+    serverError(res, "api/stats-record", "통계 기록 중 오류가 발생했습니다.", err);
   }
 }

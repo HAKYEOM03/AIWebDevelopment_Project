@@ -1,5 +1,5 @@
-import { useState, useContext } from "react";
-import { ExamDataContext } from "../../context/ExamDataContext";
+import { useState } from "react";
+import { useExamData } from "../../context/ExamDataContext";
 import { examInfoList as allExams } from "../../data/examInfo";
 import { canManageExam } from "../../utils/auth";
 
@@ -21,8 +21,7 @@ function toLocalInputValue(iso: string): string {
 /** 시험 날짜·시간을 설정하면 D-DAY 카운트다운이 즉시 바뀌는 편집기 */
 export default function ExamDateEditor() {
   const examInfoList = managedExams();
-  const examData = useContext(ExamDataContext);
-  if (!examData) throw new Error("ExamDataProvider가 필요합니다.");
+  const examData = useExamData();
   const { examDates, updateExamDate, isDdayLocked, setDdayLocked } = examData;
 
   const [selectedExam, setSelectedExam] = useState(examInfoList[0].id);

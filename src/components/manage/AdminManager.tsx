@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { examInfoList } from "../../data/examInfo";
 import { fetchExamAdmins, saveExamAdmin, removeExamAdmin, ExamAdmin } from "../../api/admins";
+import { INPUT_CLASS } from "../common/formStyles";
 
 const examName = (id: string) => examInfoList.find((e) => e.id === id)?.name ?? id;
 
@@ -78,7 +79,7 @@ export default function AdminManager() {
                   value={form.id}
                   onChange={(e) => setForm((p) => ({ ...p, id: e.target.value }))}
                   placeholder="예: 20240001"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+                  className={INPUT_CLASS}
                 />
               </div>
               <div>
@@ -87,7 +88,7 @@ export default function AdminManager() {
                   value={form.name}
                   onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
                   placeholder="예: 홍길동 교수"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+                  className={INPUT_CLASS}
                 />
               </div>
             </div>
