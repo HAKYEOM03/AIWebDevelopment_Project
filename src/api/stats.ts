@@ -114,9 +114,9 @@ export async function fetchStats(year?: string, exam = "english"): Promise<ApiRe
   // import.meta.env.DEV를 직접 적어야 배포 빌드에서 이 분기(와 데모 데이터 코드)가 통째로 제거된다.
   if (import.meta.env.DEV && isDevTestAdmin()) {
     const demoYear = year ?? String(new Date().getFullYear());
-    // .env.local에 VITE_DEV_STATS_DEMO=false를 넣으면 예시 데이터 없이 "기록 없음" 화면을 볼 수 있다.
-    const demoOff = import.meta.env.VITE_DEV_STATS_DEMO === "false";
-    return { status: "ok", data: demoOff ? emptyDemoStats(demoYear) : demoStats(demoYear) };
+    // 예시 데이터는 .env.local에 VITE_DEV_STATS_DEMO=true를 넣었을 때만 보인다. 기본은 '기록 없음' 화면.
+    const demoOn = import.meta.env.VITE_DEV_STATS_DEMO === "true";
+    return { status: "ok", data: demoOn ? demoStats(demoYear) : emptyDemoStats(demoYear) };
   }
   const path = `${withYear("/api/stats", year)}${year ? "&" : "?"}exam=${encodeURIComponent(exam)}`;
   return getJson<StatsData>(path, "통계를 불러오지 못했습니다.");
@@ -159,8 +159,8 @@ export interface MyStatsData {
 export async function fetchMyStats(year?: string): Promise<ApiResult<MyStatsData>> {
   if (import.meta.env.DEV && isDevTestStudent()) {
     const demoYear = year ?? String(new Date().getFullYear());
-    const demoOff = import.meta.env.VITE_DEV_STATS_DEMO === "false";
-    return { status: "ok", data: demoOff ? emptyDemoMyStats(demoYear) : demoMyStats(demoYear) };
+    const demoOn = import.meta.env.VITE_DEV_STATS_DEMO === "true";
+    return { status: "ok", data: demoOn ? demoMyStats(demoYear) : emptyDemoMyStats(demoYear) };
   }
   return getJson<MyStatsData>(withYear("/api/my-stats", year), "내 통계를 불러오지 못했습니다.");
 }
