@@ -40,7 +40,7 @@ public static class StatsEndpoints
 
         // [관리자] 모든 학우의 기록을 종합한 통계. 서버가 발급한 관리자 쿠키가 없으면 한 줄도 나가지 않는다.
         app.MapGet("/api/stats", async (
-            string? year, HttpRequest request, SessionService session, StatsService stats,
+            string? year, string? exam, HttpRequest request, SessionService session, StatsService stats,
             IHostEnvironment env, ILoggerFactory loggerFactory, CancellationToken ct) =>
         {
             if (!session.IsAdmin(request))
@@ -48,7 +48,7 @@ public static class StatsEndpoints
 
             try
             {
-                return Results.Ok(await stats.GetAdminStatsAsync(StatsService.ResolveYear(year), ct));
+                return Results.Ok(await stats.GetAdminStatsAsync(StatsService.ResolveYear(year), exam == "bible" ? "bible" : "english", ct));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -59,7 +59,7 @@ public static class StatsEndpoints
 
         // [학생] 로그인한 본인의 통계. 누구 것을 볼지는 요청이 아니라 로그인 세션으로만 정한다.
         app.MapGet("/api/my-stats", async (
-            string? year, HttpRequest request, SessionService session, StatsService stats,
+            string? year, string? exam, HttpRequest request, SessionService session, StatsService stats,
             IHostEnvironment env, ILoggerFactory loggerFactory, CancellationToken ct) =>
         {
             var studentNum = session.GetStudentNum(request);
@@ -68,7 +68,7 @@ public static class StatsEndpoints
 
             try
             {
-                return Results.Ok(await stats.GetMyStatsAsync(StatsService.ResolveYear(year), studentNum, ct));
+                return Results.Ok(await stats.GetMyStatsAsync(StatsService.ResolveYear(year), studentNum, exam == "bible" ? "bible" : "english", ct));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {

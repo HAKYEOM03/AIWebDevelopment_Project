@@ -30,11 +30,11 @@ export default function StatsPage() {
   const { isExamLocked, setExamLocked } = useExamData();
   const currentExam = myExams.find((e) => e.id === examId) ?? myExams[0] ?? quizExams[0];
   const locked = isExamLocked(currentExam.id);
-  // 풀이 기록은 지금 영어만 서버에 쌓인다. 다른 시험 탭에 영어 통계가 보이면 안 된다.
-  const hasStats = currentExam.id === "english";
+  // 과목별로 풀이 기록을 조회한다.
+  const hasStats = currentExam.id === "english" || currentExam.id === "bible";
   const showStats = hasStats && !locked;
 
-  // 기록이 쌓이는 시험(지금은 영어)을 고른 경우에만 서버에 묻는다.
+  // 기록이 쌓이는 시험을 고른 경우에만 서버에 묻는다.
   const load = useCallback(
     () => (hasStats ? fetchStats(year, currentExam.id) : null),
     [year, hasStats, currentExam.id]
@@ -67,7 +67,7 @@ export default function StatsPage() {
           {myExams.map((exam) => (
             <button
               key={exam.id}
-              onClick={() => setExamId(exam.id)}
+              onClick={() => { setExamId(exam.id); setSelected({ part: 1, set: 1 }); }}
               className={`px-5 py-2 rounded-full font-medium transition-all text-sm ${
                 examId === exam.id
                   ? "bg-blue-700 text-white"
@@ -140,14 +140,15 @@ export default function StatsPage() {
               <SummaryCard label="전체 오답률" value={formatPercent(data.totalRate)} />
             </div>
 
-            <SetStatsTable stats={data.bySet} selected={selected} onSelect={openDetail} />
+            <SetStatsTable examId={currentExam.id} stats={data.bySet} selected={selected} onSelect={openDetail} />
             <QuestionDetail
               ref={detailRef}
+              examId={currentExam.id}
               data={data}
               selected={selected}
               onSelect={(part, set) => setSelected({ part, set })}
             />
-            <TopQuestions questions={data.questions} filter={topFilter} />
+            <TopQuestions examId={currentExam.id} questions={data.questions} filter={topFilter} />
 
             <p className="text-xs text-gray-400">
               * 학번·이름은 기록되지 않습니다. 같은 학우의 기록을 묶기 위한 "학우ID"(학번을 복원할 수 없게 암호화한 값)만 DB에 저장되고, 2년이 지난 기록은 자동으로 삭제됩니다.

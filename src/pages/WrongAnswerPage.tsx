@@ -3,6 +3,7 @@ import WrongAnswerHeader from "../components/wrong-answer/WrongAnswerHeader";
 import WrongAnswerCard from "../components/wrong-answer/WrongAnswerCard";
 import { examLabel } from "../utils/examLabels";
 import { ResultState } from "../utils/resultState";
+import type { UserAnswer } from "../data/english/types";
 
 export default function WrongAnswerPage() {
   const { state } = useLocation() as { state: ResultState };
@@ -16,10 +17,10 @@ export default function WrongAnswerPage() {
   const { examId, part, set, questions, answers, wrongQuestions } = state;
 
   // question id → 유저 선택 답 매핑
-  const answerMap = new Map<number, string | null>();
+  const answerMap = new Map<number, UserAnswer | null>();
   questions.forEach((q, i) => answerMap.set(q.id, answers[i]));
 
-  const setLabel = set === "all" ? "전체 문제" : `Set ${set}`;
+  const setLabel = set === "all" ? "전체 문제" : set === "test" ? "랜덤 테스트" : `Set ${set}`;
 
   /** 틀린 문제만 다시 풀기 */
   const handleRetryWrongOnly = () => {
@@ -33,7 +34,7 @@ export default function WrongAnswerPage() {
       {/* 상단 헤더 */}
       <WrongAnswerHeader
         examLabel={examLabel(examId)}
-        onBackClick={() => navigate("/quiz")}
+        onBackClick={() => navigate("/quiz", { state: { examId } })}
       />
 
       <div className="max-w-3xl mx-auto px-4 py-8">
@@ -85,7 +86,7 @@ export default function WrongAnswerPage() {
 
           <button
             className="flex-1 bg-white border border-gray-200 text-gray-700 py-4 rounded-2xl font-bold hover:bg-gray-50 transition"
-            onClick={() => navigate("/quiz")}
+            onClick={() => navigate("/quiz", { state: { examId } })}
           >
             파트 목록
           </button>

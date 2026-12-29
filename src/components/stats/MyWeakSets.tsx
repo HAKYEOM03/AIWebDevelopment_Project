@@ -3,12 +3,13 @@ import { partName } from "../../utils/questionInfo";
 import RateBar from "./RateBar";
 
 interface MyWeakSetsProps {
+  examId?: string;
   sets: MySetStat[];
   onPractice: (part: number, set: number) => void;
 }
 
 /** [학생] 가장 약한 파트·세트 */
-export default function MyWeakSets({ sets, onPractice }: MyWeakSetsProps) {
+export default function MyWeakSets({ sets, onPractice, examId }: MyWeakSetsProps) {
   return (
     <section>
       <h2 className="text-xl font-bold text-gray-700 mb-4">가장 약한 파트·세트</h2>
@@ -22,7 +23,7 @@ export default function MyWeakSets({ sets, onPractice }: MyWeakSetsProps) {
             <div key={`${s.part}-${s.set}`} className="bg-white rounded-2xl shadow-sm p-5 flex flex-col">
               <div className="text-xs font-bold text-red-400 mb-1">약점 {i + 1}위</div>
               <div className="font-bold text-gray-800">Part {s.part} · Set {s.set}</div>
-              <div className="text-xs text-gray-400 mb-3">{partName(s.part)}</div>
+              <div className="text-xs text-gray-400 mb-3">{partName(s.part, examId)}</div>
               <RateBar rate={s.rate} compact />
               <div className="text-xs text-gray-500 mt-2 mb-4">
                 {s.answers}문항 중 {s.wrong}문항 틀림

@@ -1,10 +1,10 @@
 import { forwardRef } from "react";
 import { StatsData } from "../../api/stats";
-import { questionBank } from "../../data/english";
-import { englishExam, partName } from "../../utils/questionInfo";
+import { getExam, getQuestionBank, partName } from "../../utils/questionInfo";
 import RateBar from "./RateBar";
 
 interface QuestionDetailProps {
+  examId?: string;
   data: StatsData;
   selected: { part: number; set: number };
   onSelect: (part: number, set: number) => void;
@@ -15,22 +15,22 @@ const tabClass = (active: boolean, activeClass: string) =>
 
 /** [관리자] 고른 파트·세트의 모든 문제별 현황 */
 const QuestionDetail = forwardRef<HTMLElement, QuestionDetailProps>(function QuestionDetail(
-  { data, selected, onSelect },
+  { data, selected, onSelect, examId },
   ref
 ) {
   const { part, set } = selected;
-  const sets = englishExam.parts.find((p) => p.part === part)?.sets ?? [1, 2, 3];
+  const sets = getExam(examId).parts.find((p) => p.part === part)?.sets ?? [1, 2, 3];
   const setStat = data.bySet.find((s) => s.part === part && s.set === set);
-  const questions = questionBank[part]?.[set] ?? [];
+  const questions = getQuestionBank(examId)[part]?.[set] ?? [];
 
   return (
     <section ref={ref} className="scroll-mt-24">
       <h2 className="text-xl font-bold text-gray-700 mb-4">문제별 현황</h2>
 
       <div className="flex gap-2 flex-wrap mb-3">
-        {englishExam.parts.map((p) => (
-          <button key={p.part} onClick={() => onSelect(p.part, set)} className={tabClass(part === p.part, "bg-gray-800 text-white")}>
-            Part {p.part}
+        {getExam(examId).parts.map((p) => (
+          <button key={p.part} onClick={() => onSelect(p.part, p.sets.includes(set) ? set : p.sets[0])} className={tabClass(part === p.part, "bg-gray-800 text-white")}>
+            {examId === "bible" ? p.label : `Part ${p.part}`}
           </button>
         ))}
       </div>
@@ -45,7 +45,7 @@ const QuestionDetail = forwardRef<HTMLElement, QuestionDetailProps>(function Que
       <div className="bg-white rounded-2xl shadow-sm p-5 mb-4">
         <div className="font-bold text-gray-800 mb-2">
           Part {part} · Set {set}
-          <span className="ml-2 text-sm font-normal text-gray-400">{partName(part)}</span>
+          <span className="ml-2 text-sm font-normal text-gray-400">{partName(part, examId)}</span>
         </div>
         <div className="flex gap-x-8 gap-y-1 flex-wrap text-sm text-gray-600">
           <span>

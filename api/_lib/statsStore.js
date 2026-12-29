@@ -17,8 +17,13 @@ import { loadMock, saveMock } from "./statsMock.js";
 
 const MODES = ["SET", "TEST", "EXAM"];
 
-/** 지금 통계를 기록할 수 있는 시험 — 성경·컴퓨터는 문제 확정 전이라 받지 않는다. */
-const RECORDABLE_EXAMS = { english: { parts: [1, 2, 3, 4, 5, 6, 7], sets: [1, 2, 3] } };
+/** 통계를 기록할 수 있는 시험과 파트·세트 범위. */
+const RECORDABLE_EXAMS = { english: { parts: [1, 2, 3, 4, 5, 6, 7], sets: [1, 2, 3] }, bible: { parts: Array.from({ length: 12 }, (_, i) => i + 1), sets: Array.from({ length: 11 }, (_, i) => i + 1) } };
+const BIBLE_SECTIONS = [[1,120,20],[121,200,20],[201,290,20],[291,400,20],[801,830,10],[831,840,10],[841,875,10],[401,555,20],[556,595,20],[596,800,20],[876,915,10],[916,950,10]];
+const validBibleQuestion = (part, set, qid) => {
+  const [start, end, size] = BIBLE_SECTIONS[part-1] ?? [];
+  return qid >= start && qid <= end && set === Math.floor((qid-start)/size)+1;
+};
 const MAX_RESULTS_PER_REQUEST = 300;
 
 export function isMockStats() {
@@ -76,6 +81,7 @@ export function buildRows(results, studentNum, now = new Date()) {
       exam.parts.includes(part) &&
       exam.sets.includes(set) &&
       Number.isInteger(qid) && qid >= 1 && qid <= 2000 &&
+      (item.examId !== "bible" || validBibleQuestion(part, set, qid)) &&
       typeof item.correct === "boolean" &&
       MODES.includes(item.mode);
     if (!valid) return { error: "올바르지 않은 결과 값이 들어있습니다." };

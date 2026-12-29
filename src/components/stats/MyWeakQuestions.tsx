@@ -3,13 +3,14 @@ import { numberInSet, partName, questionText } from "../../utils/questionInfo";
 import RateBar from "./RateBar";
 
 interface MyWeakQuestionsProps {
+  examId?: string;
   questions: MyQuestionStat[];
   topCount: number;
   onPractice: (part: number, set: number) => void;
 }
 
 /** [학생] 자주 틀리는 문제 */
-export default function MyWeakQuestions({ questions, topCount, onPractice }: MyWeakQuestionsProps) {
+export default function MyWeakQuestions({ questions, topCount, onPractice, examId }: MyWeakQuestionsProps) {
   return (
     <section>
       <h2 className="text-xl font-bold text-gray-700 mb-1">내가 자주 틀리는 문제 TOP {topCount}</h2>
@@ -23,14 +24,14 @@ export default function MyWeakQuestions({ questions, topCount, onPractice }: MyW
             <div className="font-bold text-gray-400 w-6 shrink-0">{i + 1}</div>
             <div className="flex-1 min-w-0">
               <div className="font-medium text-gray-800 text-sm">
-                Part {q.part} · Set {q.set} · {numberInSet(q.part, q.set, q.qid)}번
-                <span className="ml-2 text-xs font-normal text-gray-400">{partName(q.part)}</span>
+                Part {q.part} · Set {q.set} · {numberInSet(q.part, q.set, q.qid, examId)}번
+                <span className="ml-2 text-xs font-normal text-gray-400">{partName(q.part, examId)}</span>
               </div>
               <div
                 className="text-sm text-gray-500 mt-1 overflow-hidden"
                 style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}
               >
-                {questionText(q.part, q.set, q.qid) || "—"}
+                {questionText(q.part, q.set, q.qid, examId) || "—"}
               </div>
             </div>
             <div className="md:w-44 shrink-0">

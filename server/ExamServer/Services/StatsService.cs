@@ -40,11 +40,19 @@ public sealed class StatsService(AppDbContext db, IOptions<StatsSettings> stats,
     private static readonly string[] Modes = ["SET", "TEST", "EXAM"];
     private const int MaxResultsPerRequest = 300;
 
-    /// <summary>지금 통계를 받는 시험 — 성경·컴퓨터는 문제 확정 전이라 받지 않는다.</summary>
+    /// <summary>통계를 기록할 수 있는 시험과 파트·세트 범위.</summary>
     private static readonly Dictionary<string, (int[] Parts, int[] Sets)> RecordableExams = new()
     {
         ["english"] = ([1, 2, 3, 4, 5, 6, 7], [1, 2, 3]),
+        ["bible"] = (Enumerable.Range(1, 12).ToArray(), Enumerable.Range(1, 11).ToArray()),
     };
+
+    private static readonly (int Start, int End, int Size)[] BibleSections = [(1,120,20),(121,200,20),(201,290,20),(291,400,20),(801,830,10),(831,840,10),(841,875,10),(401,555,20),(556,595,20),(596,800,20),(876,915,10),(916,950,10)];
+    private static bool ValidBibleQuestion(int part, int set, int qid)
+    {
+        var (start, end, size) = BibleSections[part - 1];
+        return qid >= start && qid <= end && set == (qid - start) / size + 1;
+    }
 
     /* ---------------- 학우ID ---------------- */
 
@@ -82,6 +90,7 @@ public sealed class StatsService(AppDbContext db, IOptions<StatsSettings> stats,
                 !TryGetInt(item, "part", out var part) || !exam.Parts.Contains(part) ||
                 !TryGetInt(item, "set", out var set) || !exam.Sets.Contains(set) ||
                 !TryGetInt(item, "qid", out var qid) || qid < 1 || qid > 2000 ||
+                (examId == "bible" && !ValidBibleQuestion(part, set, qid)) ||
                 !item.TryGetProperty("correct", out var correct) ||
                 correct.ValueKind is not (JsonValueKind.True or JsonValueKind.False) ||
                 !TryGetString(item, "mode", out var itemMode) || !Modes.Contains(itemMode))
@@ -146,9 +155,9 @@ public sealed class StatsService(AppDbContext db, IOptions<StatsSettings> stats,
     }
 
     /// <summary>[관리자용] 모든 학우의 기록을 파트·세트별, 문제별로 종합한다.</summary>
-    public async Task<AdminStatsResponse> GetAdminStatsAsync(int year, CancellationToken ct)
+    public async Task<AdminStatsResponse> GetAdminStatsAsync(int year, string examId, CancellationToken ct)
     {
-        var rows = await LoadRowsAsync(db.PracticeRecords.Where(r => r.Year == year && r.ExamId == DefaultExam), ct);
+        var rows = await LoadRowsAsync(db.PracticeRecords.Where(r => r.Year == year && r.ExamId == examId), ct);
         var years = await ListYearsAsync(ct);
 
         var everyone = new HashSet<string>();
@@ -205,11 +214,11 @@ public sealed class StatsService(AppDbContext db, IOptions<StatsSettings> stats,
     }
 
     /// <summary>[학생용] 로그인한 학우 본인의 기록만으로 개인 통계를 만든다. 다른 학우의 기록은 읽지도 않는다.</summary>
-    public async Task<MyStatsResponse> GetMyStatsAsync(int year, string studentNum, CancellationToken ct)
+    public async Task<MyStatsResponse> GetMyStatsAsync(int year, string studentNum, string examId, CancellationToken ct)
     {
         var key = StudentKey(studentNum);
         var rows = await LoadRowsAsync(
-            db.PracticeRecords.Where(r => r.StudentKey == key && r.Year == year && r.ExamId == DefaultExam), ct);
+            db.PracticeRecords.Where(r => r.StudentKey == key && r.Year == year && r.ExamId == examId), ct);
         var years = await ListYearsAsync(ct);
 
         var attempts = new HashSet<string>();

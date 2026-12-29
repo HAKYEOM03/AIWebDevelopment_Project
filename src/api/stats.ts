@@ -116,7 +116,7 @@ export async function fetchStats(year?: string, exam = "english"): Promise<ApiRe
     const demoYear = year ?? String(new Date().getFullYear());
     // 예시 데이터는 .env.local에 VITE_DEV_STATS_DEMO=true를 넣었을 때만 보인다. 기본은 '기록 없음' 화면.
     const demoOn = import.meta.env.VITE_DEV_STATS_DEMO === "true";
-    return { status: "ok", data: demoOn ? demoStats(demoYear) : emptyDemoStats(demoYear) };
+    return { status: "ok", data: demoOn && exam === "english" ? demoStats(demoYear) : emptyDemoStats(demoYear) };
   }
   const path = `${withYear("/api/stats", year)}${year ? "&" : "?"}exam=${encodeURIComponent(exam)}`;
   return getJson<StatsData>(path, "통계를 불러오지 못했습니다.");
@@ -156,11 +156,11 @@ export interface MyStatsData {
   questions: MyQuestionStat[];
 }
 
-export async function fetchMyStats(year?: string): Promise<ApiResult<MyStatsData>> {
+export async function fetchMyStats(year?: string, exam = "english"): Promise<ApiResult<MyStatsData>> {
   if (import.meta.env.DEV && isDevTestStudent()) {
     const demoYear = year ?? String(new Date().getFullYear());
     const demoOn = import.meta.env.VITE_DEV_STATS_DEMO === "true";
-    return { status: "ok", data: demoOn ? demoMyStats(demoYear) : emptyDemoMyStats(demoYear) };
+    return { status: "ok", data: demoOn && exam === "english" ? demoMyStats(demoYear) : emptyDemoMyStats(demoYear) };
   }
-  return getJson<MyStatsData>(withYear("/api/my-stats", year), "내 통계를 불러오지 못했습니다.");
+  return getJson<MyStatsData>(`${withYear("/api/my-stats", year)}${year ? "&" : "?"}exam=${encodeURIComponent(exam)}`, "내 통계를 불러오지 못했습니다.");
 }

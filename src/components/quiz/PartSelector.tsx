@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { QuizExam } from "../../data/quizExams";
 import RandomTestSection, { ImageCaution } from "./RandomTestSection";
+import BiblePracticeSelector from "./BiblePracticeSelector";
 
 interface PartSelectorProps {
   exam: QuizExam;
@@ -28,6 +29,7 @@ export default function PartSelector({ exam }: PartSelectorProps) {
   const navigate = useNavigate();
   const [tab, setTab] = useState<EnglishTab>("lc");
   const isEnglish = exam.id === "english";
+  if (exam.id === "bible") return <BiblePracticeSelector />;
 
   const showParts = !isEnglish || tab !== "random";
   const showRandom = isEnglish && (tab === "all" || tab === "random");

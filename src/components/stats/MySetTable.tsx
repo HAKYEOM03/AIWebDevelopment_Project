@@ -3,7 +3,7 @@ import { partName } from "../../utils/questionInfo";
 import RateBar from "./RateBar";
 
 /** [학생] 파트·세트별 내 기록 표 */
-export default function MySetTable({ sets }: { sets: MySetStat[] }) {
+export default function MySetTable({ sets, examId }: { sets: MySetStat[]; examId?: string }) {
   return (
     <section>
       <h2 className="text-xl font-bold text-gray-700 mb-4">파트·세트별 내 기록</h2>
@@ -23,7 +23,7 @@ export default function MySetTable({ sets }: { sets: MySetStat[] }) {
               <tr key={`${s.part}-${s.set}`} className="border-b last:border-0">
                 <td className="px-5 py-3 text-gray-700">
                   Part {s.part}
-                  <span className="ml-2 text-xs text-gray-400">{partName(s.part)}</span>
+                  <span className="ml-2 text-xs text-gray-400">{partName(s.part, examId)}</span>
                 </td>
                 <td className="px-3 py-3 text-gray-500 whitespace-nowrap">Set {s.set}</td>
                 <td className="px-3 py-3 text-right text-gray-700">{s.attempts}회</td>

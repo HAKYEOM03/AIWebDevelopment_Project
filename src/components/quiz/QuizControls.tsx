@@ -35,7 +35,7 @@ export default function QuizControls({
         이전
       </button>
 
-      {mode === "PRACTICE" && (
+      {mode === "PRACTICE" && !(isLast && showAnswer) && (
         <button
           className="flex-1 bg-blue-700 text-white rounded-2xl font-bold"
           onClick={showAnswer ? onNext : onShowAnswer}

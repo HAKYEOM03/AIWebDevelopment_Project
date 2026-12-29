@@ -1,15 +1,16 @@
 import { StatsData } from "../../api/stats";
-import { englishExam } from "../../utils/questionInfo";
+import { getExam } from "../../utils/questionInfo";
 import RateBar from "./RateBar";
 
 interface SetStatsTableProps {
+  examId?: string;
   stats: StatsData["bySet"];
   selected: { part: number; set: number };
   onSelect: (part: number, set: number) => void;
 }
 
 /** [관리자] 파트·세트별 현황 표. 행을 누르면 그 세트를 고른다. */
-export default function SetStatsTable({ stats, selected, onSelect }: SetStatsTableProps) {
+export default function SetStatsTable({ stats, selected, onSelect, examId }: SetStatsTableProps) {
   return (
     <section>
       <h2 className="text-xl font-bold text-gray-700 mb-1">파트·세트별 현황</h2>
@@ -28,7 +29,7 @@ export default function SetStatsTable({ stats, selected, onSelect }: SetStatsTab
             </tr>
           </thead>
           <tbody>
-            {englishExam.parts.flatMap((p) =>
+            {getExam(examId).parts.flatMap((p) =>
               p.sets.map((s) => {
                 const stat = stats.find((x) => x.part === p.part && x.set === s);
                 return (

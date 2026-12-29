@@ -19,12 +19,13 @@ export function useTopFilter() {
 }
 
 interface TopQuestionsProps {
+  examId?: string;
   questions: QuestionStat[];
   filter: ReturnType<typeof useTopFilter>;
 }
 
 /** [관리자] 가장 많이 틀린 문제 TOP 20 */
-export default function TopQuestions({ questions, filter }: TopQuestionsProps) {
+export default function TopQuestions({ questions, filter, examId }: TopQuestionsProps) {
   const { sortKey, setSortKey, minStudents, setMinStudents } = filter;
 
   const top = useMemo(
@@ -92,13 +93,13 @@ export default function TopQuestions({ questions, filter }: TopQuestionsProps) {
               </tr>
             )}
             {top.map((q, i) => {
-              const text = questionText(q.part, q.set, q.qid);
+              const text = questionText(q.part, q.set, q.qid, examId);
               return (
                 <tr key={`${q.part}-${q.set}-${q.qid}`} className="border-b last:border-0">
                   <td className="px-5 py-3 font-bold text-gray-500 whitespace-nowrap">{i + 1}</td>
                   <td className="px-3 py-3 text-gray-700 whitespace-nowrap">
-                    Part {q.part} · Set {q.set} · {numberInSet(q.part, q.set, q.qid)}번
-                    <div className="text-xs text-gray-400">{partName(q.part)}</div>
+                    Part {q.part} · Set {q.set} · {numberInSet(q.part, q.set, q.qid, examId)}번
+                    <div className="text-xs text-gray-400">{partName(q.part, examId)}</div>
                   </td>
                   <td className="px-3 py-3 text-gray-600 max-w-xs truncate" title={text}>
                     {text || "—"}

@@ -1,3 +1,5 @@
+import { bibleSections, bibleQuestionBank, biblePartLabel } from "./bible";
+
 export interface ExamPart {
   part: number;
   label: string;
@@ -38,11 +40,9 @@ export const quizExams: QuizExam[] = [
     icon: "✝️",
     color: "amber",
     description: "구약·신약 성경 전반의 연습문제",
-    lockedByDefault: true,
-    parts: [
-      { part: 1, label: "Part 1 - 구약", sets: [1] },
-      { part: 2, label: "Part 2 - 신약", sets: [1] },
-    ],
+    parts: bibleSections.map(({ part }) => ({
+      part, label: biblePartLabel(part), sets: Object.keys(bibleQuestionBank[part]).map(Number),
+    })),
   },
   {
     id: "computer",

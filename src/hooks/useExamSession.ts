@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Question } from "../data/english/types";
+import { Question, UserAnswer } from "../data/english/types";
 
 export type ExamMode = "PRACTICE" | "EXAM" | "TEST";
 
@@ -15,24 +15,21 @@ export function useExamSession(questions: Question[], mode: ExamMode, timerSecon
   };
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useState<Record<number, UserAnswer>>({});
   const [showAnswer, setShowAnswer] = useState(false);
-  const [timeUp, setTimeUp] = useState(false);
   const [timeLeft, setTimeLeft] = useState(getInitialTime);
+  const [deadline] = useState(() => Date.now() + getInitialTime() * 1000);
+  const timeUp = mode !== "PRACTICE" && timeLeft <= 0;
 
   useEffect(() => {
-    if (mode === "PRACTICE" || timeLeft <= 0) {
-      if (timeLeft <= 0 && (mode === "EXAM" || mode === "TEST") && getInitialTime() > 0) {
-        setTimeUp(true);
-      }
-      return;
-    }
-    const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
+    if (mode === "PRACTICE") return;
+    const tick = () => setTimeLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    tick();
+    const timer = setInterval(tick, 250);
     return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, timeLeft]);
+  }, [mode, deadline]);
 
-  const selectAnswer = (answer: string) => {
+  const selectAnswer = (answer: UserAnswer) => {
     if (timeUp) return;
     if (mode === "PRACTICE" && showAnswer) return;
     setAnswers((prev) => ({ ...prev, [currentIndex]: answer }));

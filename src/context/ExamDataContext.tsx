@@ -81,13 +81,15 @@ const defaultIntroContent: Record<string, ExamIntroContent> = Object.fromEntries
 const defaultLocks: Record<string, boolean> = Object.fromEntries(
   quizExams.map((exam) => [exam.id, !!exam.lockedByDefault])
 );
+const defaultDdayLocks = { ...defaultLocks, bible: true };
 
 function loadLocks(key: string): Record<string, boolean> {
+  const defaults = key === "exam_dday_locks" ? defaultDdayLocks : defaultLocks;
   try {
     const stored = localStorage.getItem(key);
-    return stored ? { ...defaultLocks, ...JSON.parse(stored) } : defaultLocks;
+    return stored ? { ...defaults, ...JSON.parse(stored) } : defaults;
   } catch {
-    return defaultLocks;
+    return defaults;
   }
 }
 
@@ -219,7 +221,7 @@ export function ExamDataProvider({ children }: { children: ReactNode }) {
       if (cancelled || !server) return;
       const next = {
         examLocks: { ...defaultLocks, ...(server.examLocks as Record<string, boolean> | undefined) },
-        ddayLocks: { ...defaultLocks, ...(server.ddayLocks as Record<string, boolean> | undefined) },
+        ddayLocks: { ...defaultDdayLocks, ...(server.ddayLocks as Record<string, boolean> | undefined) },
         examDates: { ...defaultExamDates, ...(server.examDates as Record<string, string> | undefined) },
         introContent: {
           ...defaultIntroContent,

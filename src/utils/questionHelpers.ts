@@ -1,4 +1,5 @@
 import { questionBank, Question } from "../data/english";
+import { bibleQuestions, bibleQuestionBank } from "../data/bible";
 
 /** 배열 셔플 (Fisher-Yates) */
 function shuffle<T>(arr: T[]): T[] {
@@ -10,21 +11,8 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-/** 성경 / 컴퓨터 샘플 문제 생성 */
+/** 컴퓨터 샘플 문제 생성 */
 function generateSampleQuestions(examId: string, part: number): Question[] {
-  const bibleQs: Question[] = [
-    { id: 1, part, set: 1, question: "아담의 아들로 가인에게 죽임을 당한 사람은?", options: ["노아", "아벨", "셈"], answer: "B" },
-    { id: 2, part, set: 1, question: "모세가 받은 십계명의 수는?", options: ["5개", "10개", "12개"], answer: "B" },
-    { id: 3, part, set: 1, question: "이스라엘 백성이 광야에서 먹은 음식은?", options: ["메추라기", "만나", "떡"], answer: "B" },
-    { id: 4, part, set: 1, question: "예수님이 태어난 곳은?", options: ["나사렛", "예루살렘", "베들레헴"], answer: "C" },
-    { id: 5, part, set: 1, question: "예수님의 첫 번째 제자는?", options: ["바울", "베드로", "요한"], answer: "B" },
-    { id: 6, part, set: 1, question: "성경 구약의 첫 번째 책은?", options: ["출애굽기", "창세기", "민수기"], answer: "B" },
-    { id: 7, part, set: 1, question: "시편을 주로 기록한 사람은?", options: ["모세", "다윗", "솔로몬"], answer: "B" },
-    { id: 8, part, set: 1, question: "요나가 들어간 곳은?", options: ["사자굴", "큰 물고기 뱃속", "불 가마"], answer: "B" },
-    { id: 9, part, set: 1, question: "다니엘이 던져진 곳은?", options: ["홍해", "사자굴", "불 가마"], answer: "B" },
-    { id: 10, part, set: 1, question: "예수님의 어머니는?", options: ["마르다", "막달라 마리아", "마리아"], answer: "C" },
-  ];
-
   const computerQs: Question[] = [
     { id: 1, part, set: 1, question: "한글에서 표를 삽입하는 단축키는?", options: ["Ctrl+T", "Ctrl+N", "Ctrl+Alt+T"], answer: "A" },
     { id: 2, part, set: 1, question: "엑셀에서 합계 함수는?", options: ["=AVG()", "=SUM()", "=COUNT()"], answer: "B" },
@@ -38,11 +26,28 @@ function generateSampleQuestions(examId: string, part: number): Question[] {
     { id: 10, part, set: 1, question: "한글 문서의 기본 저장 확장자는?", options: [".doc", ".hwp", ".txt"], answer: "B" },
   ];
 
-  return examId === "bible" ? bibleQs : computerQs;
+  return examId === "computer" ? computerQs : [];
 }
 
 /** 시험/파트/셋에 맞는 문제 배열 반환 */
 export function getQuestions(examId: string, part: string, set: string): Question[] {
+  if (examId === "bible") {
+    const p = Number(part);
+    const section = Object.values(bibleQuestionBank[p] ?? {}).flat();
+    if (set === "test") {
+      if (p > 0) return shuffle(section).slice(0, 15);
+      const testamentTest = (old: boolean) => {
+        const pool = bibleQuestions.filter((q) => (q.part <= 7) === old);
+        return [...shuffle(pool.filter((q) => !q.blankAnswers)).slice(0, 40),
+          ...shuffle(pool.filter((q) => q.blankAnswers)).slice(0, 5)];
+      };
+      if (p === 0) return testamentTest(true);
+      if (p === -1) return testamentTest(false);
+      if (p === -2) return [...testamentTest(true), ...testamentTest(false)];
+      return [];
+    }
+    return set === "all" ? shuffle(section) : bibleQuestionBank[p]?.[Number(set)] ?? [];
+  }
   if (examId !== "english") {
     return generateSampleQuestions(examId, Number(part));
   }
@@ -118,8 +123,16 @@ function getRandomTestQuestions(part: number): Question[] {
  * - LC/RC 종합 테스트: 100분 = 6000초
  * - LCRC 종합 테스트: 120분 = 7200초
  */
-export function getTestTimerSeconds(part: string): number {
+export function getTestTimerSeconds(part: string, examId = "english"): number {
+  if (examId === "bible") return part === "-2" ? 5400 : part === "0" || part === "-1" ? 2700 : 900;
   if (part === "-2") return 7200;
   if (part === "0" || part === "-1") return 6000;
   return 600;
+}
+
+/** Retry the actual questions from the previous submission, including randomized tests. */
+export function getRetryQuestions(examId: string, part: string, set: string, ids: number[]): Question[] {
+  const pool = examId === "bible" ? bibleQuestions : examId === "english" ? collectQuestions(1, 7) : getQuestions(examId, part, set);
+  const byId = new Map(pool.map((question) => [question.id, question]));
+  return ids.map((id) => byId.get(id)).filter((question): question is Question => !!question);
 }

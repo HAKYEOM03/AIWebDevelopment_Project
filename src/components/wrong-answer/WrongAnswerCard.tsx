@@ -1,4 +1,6 @@
-import { Question } from "../../data/english/types";
+import { Question, UserAnswer } from "../../data/english/types";
+import { displayAnswer } from "../../utils/answers";
+import { biblePartLabel } from "../../data/bible";
 
 const PART_LABELS: Record<number, string> = {
   1: "사진 묘사 (Photographs)",
@@ -11,7 +13,7 @@ const OPTION_LABEL = ["A", "B", "C", "D"];
 
 interface WrongAnswerCardProps {
   question: Question;
-  userAnswer: string | null;
+  userAnswer: UserAnswer | null;
   setLabel: string;
 }
 
@@ -28,7 +30,7 @@ export default function WrongAnswerCard({
       <div className="px-6 py-5">
         {/* 파트 레이블 */}
         <p className="text-xs text-gray-400 mb-3">
-          Part {q.part}: {PART_LABELS[q.part] ?? ""} · {setLabel}
+          {q.sourceNumber !== undefined ? `${biblePartLabel(q.part)} · 원본 ${q.sourceNumber}번 · Set ${q.set}` : `Part ${q.part}: ${PART_LABELS[q.part] ?? ""} · ${setLabel}`}
         </p>
 
         {/* 파트1 이미지 */}
@@ -56,7 +58,7 @@ export default function WrongAnswerCard({
 
         {/* 문제 */}
         <p className="font-bold text-gray-900 mb-4 leading-relaxed">
-          {q.question}
+          {q.reference && <span className="block text-amber-700 text-sm mb-2">{q.reference}</span>}{q.question}
         </p>
 
         {/* 보기 A/B/C/D */}
@@ -76,7 +78,7 @@ export default function WrongAnswerCard({
                 className={`px-4 py-3 rounded-xl text-sm font-medium border-2 flex items-center justify-between ${cls}`}
               >
                 <span>
-                  <span className="font-bold mr-2">{label}.</span>
+                  <span className="font-bold mr-2">{q.sourceNumber !== undefined ? i + 1 : label}.</span>
                   {opt}
                 </span>
                 {isCorrect && (
@@ -97,9 +99,9 @@ export default function WrongAnswerCard({
         {/* 해설 */}
         <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-800">
           <span className="font-bold">해설: </span>
-          {q.imageUrl
+          {q.blankAnswers ? `내 답: ${displayAnswer(userAnswer)} · 정답: ${displayAnswer(q.blankAnswers)}` : q.explanation ?? (q.imageUrl
             ? `이 사진의 올바른 묘사는 "${correctText}"입니다.`
-            : `정답은 ${q.answer}번 "${correctText}"입니다.`}
+            : `정답은 ${q.answer}번 "${correctText}"입니다.`)}
         </div>
       </div>
     </div>

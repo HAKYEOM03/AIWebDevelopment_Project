@@ -1,4 +1,4 @@
-import { Question } from "../data/english/types";
+import { Question, UserAnswer } from "../data/english/types";
 
 /** 결과 화면과 오답 화면이 페이지 이동으로 넘겨받는 값 */
 export interface ResultState {
@@ -6,6 +6,6 @@ export interface ResultState {
   part: string;
   set: string;
   questions: Question[];
-  answers: (string | null)[];
+  answers: (UserAnswer | null)[];
   wrongQuestions: Question[];
 }

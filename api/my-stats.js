@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     // 본인 기록만 DB에서 읽는다 — 다른 학우의 기록은 읽지도 않는다.
     const sid = studentKey(studentNum);
     const [years, rows] = await Promise.all([listYears(), readYearRows(year, { studentKey: sid })]);
-    res.status(200).json({ ok: true, year, years, mock: isMockStats(), ...aggregateForStudent(rows, sid) });
+    res.status(200).json({ ok: true, year, years, mock: isMockStats(), ...aggregateForStudent(rows, sid, req.query?.exam === "bible" ? "bible" : "english") });
   } catch (err) {
     serverError(res, "api/my-stats", "내 통계를 불러오는 중 오류가 발생했습니다.", err);
   }

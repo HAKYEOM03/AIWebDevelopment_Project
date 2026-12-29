@@ -1,4 +1,6 @@
-import { Question } from "../../data/english/types";
+import { Question, UserAnswer } from "../../data/english/types";
+import { displayAnswer, isCorrectAnswer } from "../../utils/answers";
+import { biblePartLabel } from "../../data/bible";
 
 const PART_PREFIX: Record<number, string> = {
   1: "사진 묘사",
@@ -8,7 +10,7 @@ const PART_PREFIX: Record<number, string> = {
 };
 
 function getQuestionPreview(q: Question): string {
-  const prefix = PART_PREFIX[q.part] ?? `Part ${q.part}`;
+  const prefix = q.sourceNumber !== undefined ? biblePartLabel(q.part) : PART_PREFIX[q.part] ?? `Part ${q.part}`;
   const text = /^S\d+Q\d+$/.test(q.question) ? q.options[0] : q.question;
   const trimmed = text.length > 35 ? text.slice(0, 35) + "..." : text;
   return `[${prefix}] ${trimmed}`;
@@ -16,7 +18,7 @@ function getQuestionPreview(q: Question): string {
 
 interface QuestionResultsProps {
   questions: Question[];
-  answers: (string | null)[];
+  answers: (UserAnswer | null)[];
 }
 
 export default function QuestionResults({
@@ -28,11 +30,11 @@ export default function QuestionResults({
       <h3 className="font-bold text-gray-800 mb-4">문항별 결과</h3>
       <div className="space-y-0">
         {questions.map((q, i) => {
-          const isCorrect = answers[i] === q.answer;
+          const isCorrect = isCorrectAnswer(q, answers[i]);
           return (
             <div
               key={q.id}
-              className="flex items-center justify-between py-3 border-b border-gray-50 last:border-0"
+              className="flex flex-wrap items-center justify-between gap-2 py-3 border-b border-gray-50 last:border-0"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span className="text-xs text-gray-400 font-semibold w-8 flex-shrink-0">
@@ -49,6 +51,7 @@ export default function QuestionResults({
               >
                 {isCorrect ? "✓ 정답" : "✕ 오답"}
               </span>
+              {q.sourceNumber !== undefined && <p className="basis-full pl-8 text-xs text-gray-600">내 답 · {q.blankAnswers ? displayAnswer(answers[i]) : typeof answers[i] === "string" ? `${"ABCD".indexOf(answers[i] as string)+1}번` : "미응답"}　정답 · {q.blankAnswers ? displayAnswer(q.blankAnswers) : `${"ABCD".indexOf(q.answer)+1}번 ${q.options["ABCD".indexOf(q.answer)]}`}</p>}
             </div>
           );
         })}
