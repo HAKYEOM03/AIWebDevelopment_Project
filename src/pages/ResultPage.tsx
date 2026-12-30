@@ -41,7 +41,7 @@ export default function ResultPage() {
           </span>
           {isTestMode && (
             <span className="bg-purple-600 text-white text-sm font-bold px-5 py-2 rounded-full">
-              🎯 {examId === "bible" ? "모의고사 / 랜덤 테스트" : "Set Test"}
+              {examId === "bible" ? "모의고사 / 랜덤 테스트" : "Set Test"}
             </span>
           )}
         </div>
@@ -92,7 +92,7 @@ export default function ResultPage() {
               onClick={() => navigate("/my-stats", { state: { examId } })}
               className="text-sm text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-full px-5 py-2.5 font-medium transition-colors"
             >
-              📊 나의 연습문제 현황 보기 (가장 약한 문제 확인)
+              나의 연습문제 현황 보기 (가장 약한 문제 확인)
             </button>
           </div>
         )}

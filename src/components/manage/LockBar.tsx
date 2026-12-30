@@ -17,7 +17,7 @@ export default function LockBar({ title, locked, lockedHint, openHint, onChange 
     >
       <div>
         <div className="text-sm font-bold text-gray-800">
-          {locked ? "🔒" : "🔓"} {title} — {locked ? "잠김" : "공개 중"}
+          {title} — {locked ? "잠김" : "공개 중"}
         </div>
         <p className="text-xs text-gray-500 mt-0.5">{locked ? lockedHint : openHint}</p>
       </div>

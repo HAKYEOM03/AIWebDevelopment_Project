@@ -70,7 +70,6 @@ function devGradExamRecords(): GradExamRecord[] {
     { semester: "20261", testItem: "0", applicationDate: "2026-03-31 오전 9:08:37", passingDate: "2026-04-11 오전 12:00:00", passFail: "1", score: "68", examDate: "2026-04-11", attendance: "응시" },
     { semester: "20252", testItem: "1", applicationDate: "2025-10-30 오전 12:20:09", passingDate: "2025-11-15 오전 12:00:00", passFail: "1", score: "63", examDate: "2025-11-15", attendance: "응시" },
     { semester: "20251", testItem: "1", applicationDate: "2025-05-07 오후 10:24:04", passingDate: "2025-05-31 오전 12:00:00", passFail: "0", score: "42", examDate: "2025-05-31", attendance: "응시" },
-    { semester: "20231", testItem: "2", applicationDate: "2023-03-17 오전 12:00:00", passingDate: "2023-03-14 오전 12:00:00", passFail: "1", score: "0", examDate: "2023-03-14", attendance: "응시", remark: "LPIC" },
   ];
 }
 

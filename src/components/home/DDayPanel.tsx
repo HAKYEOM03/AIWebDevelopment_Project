@@ -12,7 +12,7 @@ export default function DDayPanel({ exams, examDates }: DDayPanelProps) {
   return (
     <div className="bg-white rounded-3xl shadow-sm p-6 h-full flex flex-col">
       <h2 className="text-xl font-bold text-gray-800 mb-5 flex items-center gap-2">
-        <span>📅</span> 시험 D-DAY
+        시험 D-DAY
       </h2>
       <div className="flex flex-col gap-4 flex-1 justify-center">
         {exams.map((exam) => {
@@ -24,7 +24,7 @@ export default function DDayPanel({ exams, examDates }: DDayPanelProps) {
               key={exam.id}
               examDate={examDate}
               examName={exam.fullName}
-              color={exam.color as "blue" | "amber" | "green"}
+              color={exam.color as "blue" | "amber"}
               locked={isDdayLocked(exam.id)}
             />
           );

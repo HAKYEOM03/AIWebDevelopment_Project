@@ -14,13 +14,13 @@ export function ImageCaution({ className = "" }: { className?: string }) {
 /** 파트별 테스트 묶음 (LC / RC) */
 const PART_GROUPS = [
   {
-    title: "🎧 LC 문제",
+    title: "LC 문제",
     titleClass: "text-sm font-bold text-blue-600 -mb-1 ml-1",
     parts: [1, 2, 3, 4],
     buttonClass: "bg-purple-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-purple-700 transition-colors text-sm",
   },
   {
-    title: "📖 RC 문제",
+    title: "RC 문제",
     titleClass: "text-sm font-bold text-emerald-600 -mb-1 ml-1 mt-2",
     parts: [5, 6, 7],
     buttonClass: "bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-emerald-700 transition-colors text-sm",
@@ -29,9 +29,9 @@ const PART_GROUPS = [
 
 /** 종합 테스트 (part 0: LC, -1: RC, -2: LC+RC) */
 const FULL_TESTS = [
-  { part: 0, title: "LC 전체 문제 Test", description: "Part 1~4(LC) 전체에서 랜덤 100문제 · 제한시간 100분", button: "🏆 LC 종합 시작", background: "from-purple-600 to-indigo-600", textColor: "text-purple-700" },
-  { part: -1, title: "RC 전체 문제 Test", description: "Part 5~7(RC) 전체에서 랜덤 100문제 · 제한시간 100분", button: "🏆 RC 종합 시작", background: "from-emerald-600 to-teal-600", textColor: "text-emerald-700" },
-  { part: -2, title: "LCRC 전체 문제 Test", description: "Part 1~7(LC+RC) 전체에서 랜덤 100문제 · 제한시간 120분", button: "🏆 LCRC 종합 시작", background: "from-rose-600 to-orange-500", textColor: "text-rose-700" },
+  { part: 0, title: "LC 전체 문제 Test", description: "Part 1~4(LC) 전체에서 랜덤 100문제 · 제한시간 100분", button: "LC 종합 시작", background: "from-purple-600 to-indigo-600", textColor: "text-purple-700" },
+  { part: -1, title: "RC 전체 문제 Test", description: "Part 5~7(RC) 전체에서 랜덤 100문제 · 제한시간 100분", button: "RC 종합 시작", background: "from-emerald-600 to-teal-600", textColor: "text-emerald-700" },
+  { part: -2, title: "LCRC 전체 문제 Test", description: "Part 1~7(LC+RC) 전체에서 랜덤 100문제 · 제한시간 120분", button: "LCRC 종합 시작", background: "from-rose-600 to-orange-500", textColor: "text-rose-700" },
 ];
 
 interface RandomTestSectionProps {
@@ -48,7 +48,7 @@ export default function RandomTestSection({ examId, standalone = false }: Random
   return (
     <div className={standalone ? "" : "mt-8"}>
       <h2 className="text-xl font-bold text-gray-700 mb-4 flex items-center gap-2">
-        🎯 랜덤 Set Test
+        랜덤 Set Test
       </h2>
       <p className="text-sm text-gray-400 mb-2">
         각 파트의 Set 1~3 문제를 랜덤으로 출제합니다. 시간 내에 풀어야 합니다!
@@ -99,7 +99,7 @@ function PartTestCard({ part, buttonClass, onStart }: { part: number; buttonClas
         </div>
       </div>
       <button onClick={onStart} className={buttonClass}>
-        🎯 시작
+        시작
       </button>
     </div>
   );

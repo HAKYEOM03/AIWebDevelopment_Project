@@ -27,14 +27,14 @@ export default function ResultActionButtons({
           className="flex-1 bg-indigo-600 text-white py-4 rounded-2xl font-bold hover:bg-indigo-700 transition text-sm"
           onClick={onRetry}
         >
-          🔄 다시풀기
+          다시풀기
         </button>
         {wrongQuestionsCount > 0 && (
           <button
             className="flex-1 bg-amber-400 text-white py-4 rounded-2xl font-bold hover:bg-amber-500 transition text-sm"
             onClick={onWrongAnswers}
           >
-            📝 오답노트
+            오답노트
           </button>
         )}
       </div>
@@ -46,7 +46,7 @@ export default function ResultActionButtons({
             className="flex-1 bg-red-500 text-white py-4 rounded-2xl font-bold hover:bg-red-600 transition text-sm"
             onClick={onRetryWrongOnly}
           >
-            ❌ 틀린 문제만 다시 풀기 ({wrongQuestionsCount}문제)
+            틀린 문제만 다시 풀기 ({wrongQuestionsCount}문제)
           </button>
         )}
         <button

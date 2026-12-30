@@ -40,7 +40,6 @@ export default function ExamDetailPage() {
         <Navbar />
         <div className="px-4 py-20">
           <LockedExamCard
-            icon={c.icon}
             name={exam.fullName}
             buttonLabel="홈으로"
             onButtonClick={() => navigate("/")}
@@ -67,7 +66,6 @@ export default function ExamDetailPage() {
       {/* 헤더 배너 */}
       <div className={`${c.header} text-white py-10 px-4`}>
         <div className="max-w-5xl mx-auto flex items-center gap-4">
-          <span className="text-5xl">{c.icon}</span>
           <div>
             <div className="text-sm opacity-75 mb-1">졸업 시험 상세 정보</div>
             <h1 className="text-3xl font-bold">{exam.fullName}</h1>
@@ -83,7 +81,7 @@ export default function ExamDetailPage() {
         <CountdownTimer
           examDate={effectiveDate}
           examName={`${exam.fullName} D-DAY`}
-          color={exam.color as "blue" | "amber" | "green"}
+          color={exam.color as "blue" | "amber"}
           locked={ddayLocked}
         />
 

@@ -1,7 +1,7 @@
 /**
  * 학교 졸업 시험 API(gradExam)의 코드 → 실제 의미 매핑.
  * 학교 담당자에게 확인받은 내용을 여기에 계속 업데이트하면 된다.
- * (2026-08-07 최종 확인: testItem 0~3, passFail 0/1 전부 확정됨)
+ * (2026-08-07 최종 확인: testItem 0 영어·1 성경, passFail 0/1 전부 확정됨)
  */
 
 export interface TestItemInfo {
@@ -13,8 +13,6 @@ export interface TestItemInfo {
 export const TEST_ITEM_LABELS: Record<string, TestItemInfo> = {
   "0": { label: "영어 졸업고사", description: "자격증" },
   "1": { label: "성경 졸업 시험" },
-  "2": { label: "컴퓨터 졸업시험 1", description: "스프레드시트" },
-  "3": { label: "컴퓨터 졸업시험 2", description: "수업면제 · 파워포인트" },
 };
 
 export function getTestItemInfo(code?: string): TestItemInfo {

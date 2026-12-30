@@ -42,7 +42,7 @@ export default function ExamDateEditor() {
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
       <h2 className="text-lg font-bold text-gray-800 mb-1 flex items-center gap-2">
-        <span>📅</span> 시험 날짜·시간 설정
+        시험 날짜·시간 설정
       </h2>
       <p className="text-sm text-gray-400 mb-5">
         날짜와 시간을 바꾸면 아래 미리보기와 홈 화면의 D-DAY가 즉시 갱신됩니다.
@@ -60,7 +60,7 @@ export default function ExamDateEditor() {
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            {isDdayLocked(e.id) && "🔒 "}
+            {isDdayLocked(e.id) && "[잠김] "}
             {e.name}
           </button>
         ))}
@@ -95,7 +95,7 @@ export default function ExamDateEditor() {
         <CountdownTimer
           examDate={new Date(currentIso)}
           examName={exam.fullName}
-          color={exam.color as "blue" | "amber" | "green"}
+          color={exam.color as "blue" | "amber"}
           locked={locked}
         />
       </div>

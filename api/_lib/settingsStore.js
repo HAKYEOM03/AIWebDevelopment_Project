@@ -5,7 +5,7 @@
  */
 import { query, ensureDatabase } from "./db.js";
 
-const EXAM_IDS = ["english", "bible", "computer"];
+const EXAM_IDS = ["english", "bible"];
 export const SETTING_KEYS = ["examLocks", "ddayLocks", "examDates", "introContent"];
 const MAX_VALUE_LENGTH = 100_000;
 
@@ -16,7 +16,9 @@ export async function readSettings() {
   const settings = {};
   for (const row of rows) {
     try {
-      settings[row.Key] = JSON.parse(row.ValueJson);
+      // 예전에 저장된 없어진 시험의 값은 빼고 돌려준다 (그대로 두면 다시 저장할 때 거절된다)
+      const value = JSON.parse(row.ValueJson);
+      settings[row.Key] = Object.fromEntries(Object.entries(value).filter(([examId]) => EXAM_IDS.includes(examId)));
     } catch {
       // 깨진 값은 무시 — 화면은 기본값을 쓴다
     }

@@ -44,7 +44,6 @@ export default function QuizSelectPage() {
 
         {!selectedExam && (
           <div className="text-center text-gray-400 py-16">
-            <div className="text-5xl mb-4">👆</div>
             <p>위에서 시험 과목을 선택해주세요</p>
           </div>
         )}

@@ -12,7 +12,7 @@ namespace ExamServer.Endpoints;
 /// </summary>
 public static class SettingsEndpoints
 {
-    private static readonly string[] ExamIds = ["english", "bible", "computer"];
+    private static readonly string[] ExamIds = ["english", "bible"];
     private static readonly string[] Keys = ["examLocks", "ddayLocks", "examDates", "introContent"];
     private const int MaxValueLength = 100_000;
 

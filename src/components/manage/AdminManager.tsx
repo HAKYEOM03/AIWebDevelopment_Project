@@ -59,7 +59,7 @@ export default function AdminManager() {
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
       <h2 className="text-lg font-bold text-gray-800 mb-1 flex items-center gap-2">
-        <span>👥</span> 시험별 관리자 관리
+        시험별 관리자 관리
       </h2>
       <p className="text-sm text-gray-400 mb-5">
         등록한 학교 계정 번호(교번/학번)로 로그인하면 담당 시험의 잠금·D-DAY·날짜·소개·공지·통계만 관리할 수 있습니다.

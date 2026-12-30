@@ -1,7 +1,7 @@
 import { getTestTimerSeconds } from "./questionHelpers";
 
 export const examLabel = (examId: string) =>
-  examId === "english" ? "영어 졸업 시험" : examId === "bible" ? "성경 졸업 시험" : "컴퓨터 졸업 시험";
+  examId === "english" ? "영어 졸업 시험" : "성경 졸업 시험";
 
 /** 종합 테스트의 part 번호 → 이름 (0: LC, -1: RC, -2: LC+RC) */
 const FULL_TEST_NAMES: Record<number, string> = {

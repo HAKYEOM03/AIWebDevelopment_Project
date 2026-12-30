@@ -44,7 +44,7 @@ export default function NoticeManager() {
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
       <h2 className="text-lg font-bold text-gray-800 mb-1 flex items-center gap-2">
-        <span>📢</span> 공지사항 작성
+        공지사항 작성
       </h2>
       <p className="text-sm text-gray-400 mb-5">
         공지를 등록하면 홈 화면의 공지사항 목록에 바로 표시됩니다.

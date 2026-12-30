@@ -11,7 +11,7 @@ const STORAGE_KEY = "kbu_admin_auth";
 const INFO_KEY = "kbu_admin_info";
 const DEV_ADMIN_KEY = "kbu_dev_admin";
 
-const ALL_EXAMS = ["english", "bible", "computer"];
+const ALL_EXAMS = ["english", "bible"];
 
 export interface AdminInfo {
   /** super = 총괄관리자, exam = 시험별 관리자 */

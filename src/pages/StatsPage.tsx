@@ -74,7 +74,7 @@ export default function StatsPage() {
                   : "bg-white text-gray-600 border hover:bg-gray-100"
               }`}
             >
-              {isExamLocked(exam.id) && "🔒 "}
+              {isExamLocked(exam.id) && "[잠김] "}
               {exam.name}
             </button>
           ))}
@@ -105,7 +105,6 @@ export default function StatsPage() {
 
         {locked && (
           <LockedExamCard
-            icon={currentExam.icon}
             name={currentExam.name}
             buttonLabel="해제"
             onButtonClick={() => setExamLocked(currentExam.id, false)}

@@ -6,7 +6,7 @@ import { fetchServerNotices, postServerNotice, deleteServerNotice } from "../api
 
 export interface ExamNotice {
   id: number;
-  examId: string; // "english" | "bible" | "computer"
+  examId: string; // "english" | "bible"
   title: string;
   content: string;
   date: string;

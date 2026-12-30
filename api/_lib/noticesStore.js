@@ -26,7 +26,8 @@ export async function listNotices() {
     `SELECT "Id"::text AS "Id", "ExamId", "Title", "Content", "Important", "NoticeDate"
      FROM notices ORDER BY "NoticeDate" DESC, "Id" DESC`
   );
-  return rows.map(toNotice);
+  // 없어진 시험의 옛 공지는 보여주지 않는다
+  return rows.map(toNotice).filter((n) => NOTICE_EXAMS.includes(n.examId));
 }
 
 /** 입력 검사. 문제가 없으면 null, 있으면 오류 문장. */

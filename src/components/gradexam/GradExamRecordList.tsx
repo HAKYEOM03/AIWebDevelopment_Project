@@ -4,7 +4,8 @@ import { normalizeGradExamRecord, groupRecordsByTestItem } from "../../utils/gra
 
 /** 졸업 시험 신청 내역을 시험 종목별로 묶어서 보여주는 카드 목록. */
 export default function GradExamRecordList({ records }: { records: GradExamRecord[] }) {
-  if (records.length === 0) {
+  const groups = groupRecordsByTestItem(records);
+  if (groups.length === 0) {
     return (
       <p className="text-sm text-gray-500 text-center py-4">조회된 졸업 시험 신청 내역이 없습니다.</p>
     );
@@ -12,7 +13,7 @@ export default function GradExamRecordList({ records }: { records: GradExamRecor
 
   return (
     <div className="space-y-5">
-      {groupRecordsByTestItem(records).map(([code, list]) => {
+      {groups.map(([code, list]) => {
         const testItem = getTestItemInfo(code);
         return (
           <div key={code}>

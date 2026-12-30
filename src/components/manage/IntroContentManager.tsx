@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { ExamIntroContent, useExamData } from "../../context/ExamDataContext";
 import { examInfoList as allExams } from "../../data/examInfo";
 import { canManageExam } from "../../utils/auth";
-import { getColorSet } from "../../utils/colorMap";
 import LockedExamCard from "../common/LockedExamCard";
 import LockBar from "./LockBar";
 import BasicInfoFields from "./intro/BasicInfoFields";
@@ -53,7 +52,7 @@ export default function IntroContentManager() {
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
       <h2 className="text-lg font-bold text-gray-800 mb-1 flex items-center gap-2">
-        <span>📝</span> 소개 내용 관리
+        소개 내용 관리
       </h2>
       <p className="text-sm text-gray-400 mb-5">
         졸업 시험를 선택해 소개 페이지에 표시되는 내용을 수정하고, 저장 버튼을 눌러야
@@ -72,7 +71,7 @@ export default function IntroContentManager() {
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            {isExamLocked(e.id) && "🔒 "}
+            {isExamLocked(e.id) && "[잠김] "}
             {e.name}
           </button>
         ))}
@@ -88,7 +87,6 @@ export default function IntroContentManager() {
 
       {locked && (
         <LockedExamCard
-          icon={getColorSet(exam.color).icon}
           name={exam.fullName}
           buttonLabel="해제"
           onButtonClick={() => setExamLocked(selectedExam, false)}

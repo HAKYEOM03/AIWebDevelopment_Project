@@ -5,11 +5,10 @@ import { useEffectiveExamList } from "../hooks/useEffectiveExamList";
 import { ComingSoonModal } from "../components/quiz/ExamSelector";
 import LockedExamCard from "../components/common/LockedExamCard";
 import { useExamData } from "../context/ExamDataContext";
-import { getColorSet } from "../utils/colorMap";
 
 export default function IntroPage() {
   // 잠긴(준비중) 시험 탭을 눌렀을 때 띄우는 안내 창 정보
-  const [blockedExam, setBlockedExam] = useState<{ icon: string; name: string } | null>(null);
+  const [blockedExam, setBlockedExam] = useState<{ name: string } | null>(null);
   const examInfoList = useEffectiveExamList();
   const { isExamLocked } = useExamData();
   // 처음 들어오면 잠기지 않은 첫 번째 시험을 바로 보여준다.
@@ -41,14 +40,12 @@ export default function IntroPage() {
                 selectedExam?.id === exam.id
                   ? exam.color === "blue"
                     ? "bg-blue-700 text-white"
-                    : exam.color === "amber"
-                    ? "bg-amber-600 text-white"
-                    : "bg-green-700 text-white"
+                    : "bg-amber-600 text-white"
                   : "bg-white text-gray-600 border hover:bg-gray-100"
               }`}
               onClick={() =>
                 isExamLocked(exam.id)
-                  ? setBlockedExam({ icon: getColorSet(exam.color).icon, name: exam.fullName })
+                  ? setBlockedExam({ name: exam.fullName })
                   : setSelected(exam.id)
               }
             >
@@ -59,7 +56,6 @@ export default function IntroPage() {
 
         {blockedExam && (
           <ComingSoonModal
-            icon={blockedExam.icon}
             name={blockedExam.name}
             onClose={() => setBlockedExam(null)}
           />
@@ -69,13 +65,13 @@ export default function IntroPage() {
         {selectedExam ? (
           <ExamDetailCard key={selectedExam.id} exam={selectedExam} />
         ) : (
-          <LockedExamCard icon="🔒" name="졸업 시험 소개" />
+          <LockedExamCard name="졸업 시험 소개" />
         )}
 
         {/* 공통 유의사항 */}
         <div className="mt-10 bg-yellow-50 border border-yellow-200 rounded-2xl p-6">
           <h3 className="font-bold text-yellow-800 mb-3 flex items-center gap-2">
-            <span>⚠️</span> 공통 유의사항
+            공통 유의사항
           </h3>
           <ul className="space-y-2 text-sm text-yellow-700">
             <li>• 신청은 학교 포털시스템에서 기간 내에 완료해야 합니다.</li>

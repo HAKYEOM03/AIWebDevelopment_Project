@@ -10,8 +10,7 @@ interface PartSelectorProps {
 
 const setColor = (color: string) => {
   if (color === "blue") return "bg-blue-700";
-  if (color === "amber") return "bg-amber-600";
-  return "bg-green-700";
+  return "bg-amber-600";
 };
 
 type EnglishTab = "all" | "lc" | "rc" | "random";
@@ -19,9 +18,9 @@ type EnglishTab = "all" | "lc" | "rc" | "random";
 // 영어 시험은 내용이 길어서 LC / RC / 랜덤 Set Test를 탭으로 나눠 하나씩 보여준다.
 const ENGLISH_TABS: { id: EnglishTab; label: string; activeClass: string }[] = [
   { id: "all", label: "전체 보기", activeClass: "bg-gray-800 text-white" },
-  { id: "lc", label: "🎧 LC 문제", activeClass: "bg-blue-700 text-white" },
-  { id: "rc", label: "📖 RC 문제", activeClass: "bg-emerald-600 text-white" },
-  { id: "random", label: "🎯 랜덤 Set Test", activeClass: "bg-purple-600 text-white" },
+  { id: "lc", label: "LC 문제", activeClass: "bg-blue-700 text-white" },
+  { id: "rc", label: "RC 문제", activeClass: "bg-emerald-600 text-white" },
+  { id: "random", label: "랜덤 Set Test", activeClass: "bg-purple-600 text-white" },
 ];
 
 /** 선택된 시험의 파트/세트 선택 UI */
@@ -75,13 +74,13 @@ export default function PartSelector({ exam }: PartSelectorProps) {
             <div key={p.part}>
               {showGroupLabels && p.part === 1 && (
                 <div className="text-sm font-bold text-blue-600 mb-2 ml-1">
-                  🎧 LC 문제
+                  LC 문제
                 </div>
               )}
               {showGroupLabels && p.part === 1 && <ImageCaution className="mb-3 ml-1" />}
               {showGroupLabels && p.part === 5 && (
                 <div className="text-sm font-bold text-emerald-600 mb-2 ml-1 mt-2">
-                  📖 RC 문제
+                  RC 문제
                 </div>
               )}
               <div className="bg-white rounded-2xl shadow-sm p-5">

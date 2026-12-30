@@ -5,7 +5,6 @@ interface ScoreCardProps {
 }
 
 export default function ScoreCard({ score, correct, total }: ScoreCardProps) {
-  const emoji = score >= 80 ? "🎉" : score >= 60 ? "📝" : "💪";
   const msg =
     score >= 80 ? "훌륭합니다!" :
     score >= 60 ? "잘 하고 있어요!" : "다시 한번 도전해보세요!";
@@ -15,7 +14,6 @@ export default function ScoreCard({ score, correct, total }: ScoreCardProps) {
 
   return (
     <div className="bg-white rounded-3xl shadow-sm p-8 text-center">
-      <div className="text-5xl mb-3">{emoji}</div>
       <p className="text-gray-400 text-sm mb-5">{msg}</p>
 
       <div className={`text-6xl font-black mb-8 ${scoreColor}`}>{score}점</div>

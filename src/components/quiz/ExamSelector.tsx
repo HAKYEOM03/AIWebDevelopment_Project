@@ -13,22 +13,16 @@ const colorBtn = (color: string, active: boolean) => {
     return active
       ? "bg-blue-700 text-white border-blue-700"
       : "bg-white border-gray-200 hover:border-blue-400";
-  if (color === "amber")
-    return active
-      ? "bg-amber-600 text-white border-amber-600"
-      : "bg-white border-gray-200 hover:border-amber-400";
   return active
-    ? "bg-green-700 text-white border-green-700"
-    : "bg-white border-gray-200 hover:border-green-400";
+    ? "bg-amber-600 text-white border-amber-600"
+    : "bg-white border-gray-200 hover:border-amber-400";
 };
 
 /** "문제 준비중입니다." 안내 창 — 문제 풀기 버튼이 막힌 시험에서 공통으로 사용 */
 export function ComingSoonModal({
-  icon,
   name,
   onClose,
 }: {
-  icon: string;
   name: string;
   onClose: () => void;
 }) {
@@ -41,7 +35,6 @@ export function ComingSoonModal({
         className="bg-white rounded-2xl px-8 py-8 w-full max-w-sm text-center shadow-xl"
         onClick={(ev) => ev.stopPropagation()}
       >
-        <div className="text-4xl mb-3">{icon}</div>
         <div className="text-lg font-bold text-gray-800 mb-2">{name}</div>
         <p className="text-gray-500 text-sm mb-6">문제 준비중입니다.</p>
         <button
@@ -66,7 +59,7 @@ export default function ExamSelector({
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
         {exams.map((e) => {
           const blocked = isExamLocked(e.id);
           return (
@@ -84,9 +77,6 @@ export default function ExamSelector({
                   준비중
                 </span>
               )}
-              <div className={`text-4xl mb-3 ${blocked ? "grayscale opacity-60" : ""}`}>
-                {e.icon}
-              </div>
               <div
                 className={`text-lg font-bold mb-1 ${
                   blocked ? "text-gray-500" : selectedExam === e.id ? "text-white" : "text-gray-800"
@@ -108,7 +98,6 @@ export default function ExamSelector({
 
       {comingSoonExam && (
         <ComingSoonModal
-          icon={comingSoonExam.icon}
           name={comingSoonExam.name}
           onClose={() => setComingSoonExam(null)}
         />

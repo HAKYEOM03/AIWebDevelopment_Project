@@ -18,7 +18,6 @@ const examLabelMap: Record<string, string> = {
   general: "전체",
   english: "영어",
   bible: "성경",
-  computer: "컴퓨터",
 };
 
 export default function NoticeBoard({ notices }: NoticeBoardProps) {
@@ -29,7 +28,7 @@ export default function NoticeBoard({ notices }: NoticeBoardProps) {
     <div className="bg-white rounded-3xl shadow-sm p-6 h-full flex flex-col justify-between">
       <div>
         <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-          <span className="text-blue-600">📢</span> 공지사항
+          공지사항
         </h2>
         <ul className="divide-y divide-gray-100">
           {notices.map((n) => (
@@ -80,7 +79,6 @@ export default function NoticeBoard({ notices }: NoticeBoardProps) {
             {/* 모달 헤더 */}
             <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-white text-lg">📢</span>
                 <span className="text-white font-bold text-lg">공지사항</span>
               </div>
               <button

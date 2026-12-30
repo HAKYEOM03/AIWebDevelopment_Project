@@ -24,7 +24,6 @@ export default function ExamDetailCard({ exam }: { exam: ExamInfo }) {
       {/* 헤더 */}
       <div className={`${c.header} text-white px-6 py-5`}>
         <div className="flex items-center gap-3">
-          <span className="text-3xl">{c.icon}</span>
           <div>
             <h3 className="text-xl font-bold">{exam.fullName}</h3>
             <p className="text-sm opacity-80">
@@ -41,7 +40,7 @@ export default function ExamDetailCard({ exam }: { exam: ExamInfo }) {
         <CountdownTimer
           examDate={effectiveDate}
           examName={`${exam.fullName} D-DAY`}
-          color={exam.color as "blue" | "amber" | "green"}
+          color={exam.color as "blue" | "amber"}
           locked={ddayLocked}
         />
 

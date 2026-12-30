@@ -15,7 +15,7 @@ export default function MyWeakSets({ sets, onPractice, examId }: MyWeakSetsProps
       <h2 className="text-xl font-bold text-gray-700 mb-4">가장 약한 파트·세트</h2>
       {sets.length === 0 ? (
         <div className="bg-white rounded-2xl shadow-sm text-center text-gray-400 py-10">
-          틀린 문제가 없어요. 대단해요! 🎉
+          틀린 문제가 없어요. 대단해요!
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-3">

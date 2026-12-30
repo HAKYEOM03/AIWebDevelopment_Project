@@ -40,7 +40,6 @@ export default function WrongAnswerPage() {
       <div className="max-w-3xl mx-auto px-4 py-8">
         {wrongQuestions.length === 0 ? (
           <div className="text-center py-20 text-gray-400">
-            <div className="text-5xl mb-4">🎉</div>
             <p>모두 맞혔습니다!</p>
           </div>
         ) : (
@@ -80,7 +79,7 @@ export default function WrongAnswerPage() {
               className="flex-1 bg-red-500 text-white py-4 rounded-2xl font-bold hover:bg-red-600 transition"
               onClick={handleRetryWrongOnly}
             >
-              ❌ 틀린 문제만 다시 풀기
+              틀린 문제만 다시 풀기
             </button>
           )}
 

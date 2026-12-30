@@ -8,7 +8,7 @@
 import { query, ensureDatabase, isDatabaseConfigured } from "./db.js";
 import { readAdminSession } from "./session.js";
 
-export const EXAM_IDS = ["english", "bible", "computer"];
+export const EXAM_IDS = ["english", "bible"];
 const ID_PATTERN = /^[A-Za-z0-9_-]{3,20}$/;
 
 const parseExams = (text) =>

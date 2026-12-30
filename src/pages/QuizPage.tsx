@@ -62,7 +62,6 @@ function QuizAttempt() {
         <Navbar />
         <div className="px-4 py-20">
           <LockedExamCard
-            icon={exam?.icon ?? "🔒"}
             name={exam?.name ?? "졸업 시험"}
             message="문제 준비중입니다."
             buttonLabel="문제 목록으로"

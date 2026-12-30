@@ -11,11 +11,11 @@ import { examInfoList } from "../data/examInfo";
 
 type Section = "date" | "notice" | "intro" | "admins";
 
-const sections: { id: Section; label: string; icon: string }[] = [
-  { id: "date", label: "시험 날짜 관리", icon: "📅" },
-  { id: "notice", label: "공지사항 관리", icon: "📢" },
-  { id: "intro", label: "소개 내용 관리", icon: "📝" },
-  { id: "admins", label: "관리자 관리", icon: "👥" },
+const sections: { id: Section; label: string }[] = [
+  { id: "date", label: "시험 날짜 관리" },
+  { id: "notice", label: "공지사항 관리" },
+  { id: "intro", label: "소개 내용 관리" },
+  { id: "admins", label: "관리자 관리" },
 ];
 
 export default function ManagePage() {
@@ -56,13 +56,13 @@ export default function ManagePage() {
             <button
               key={s.id}
               onClick={() => setActive(s.id)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-sm transition-all ${
+              className={`px-5 py-2.5 rounded-full font-medium text-sm transition-all ${
                 active === s.id
                   ? "bg-blue-700 text-white"
                   : "bg-white text-gray-600 border hover:bg-gray-100"
               }`}
             >
-              <span>{s.icon}</span> {s.label}
+              {s.label}
             </button>
           ))}
         </div>

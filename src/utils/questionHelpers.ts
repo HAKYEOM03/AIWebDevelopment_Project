@@ -11,24 +11,6 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-/** 컴퓨터 샘플 문제 생성 */
-function generateSampleQuestions(examId: string, part: number): Question[] {
-  const computerQs: Question[] = [
-    { id: 1, part, set: 1, question: "한글에서 표를 삽입하는 단축키는?", options: ["Ctrl+T", "Ctrl+N", "Ctrl+Alt+T"], answer: "A" },
-    { id: 2, part, set: 1, question: "엑셀에서 합계 함수는?", options: ["=AVG()", "=SUM()", "=COUNT()"], answer: "B" },
-    { id: 3, part, set: 1, question: "파워포인트에서 슬라이드 쇼 시작 단축키는?", options: ["F4", "F5", "F7"], answer: "B" },
-    { id: 4, part, set: 1, question: "CPU는 무엇의 약자인가?", options: ["Central Processing Unit", "Computer Power Unit", "Central Power Unit"], answer: "A" },
-    { id: 5, part, set: 1, question: "엑셀에서 절대참조를 나타내는 기호는?", options: ["@", "$", "#"], answer: "B" },
-    { id: 6, part, set: 1, question: "1GB는 몇 MB인가?", options: ["512MB", "1024MB", "2048MB"], answer: "B" },
-    { id: 7, part, set: 1, question: "인터넷 주소를 나타내는 것은?", options: ["URL", "USB", "UPS"], answer: "A" },
-    { id: 8, part, set: 1, question: "운영체제(OS)가 아닌 것은?", options: ["Windows", "Android", "Excel"], answer: "C" },
-    { id: 9, part, set: 1, question: "파일 확장자 .xlsx는 어떤 프로그램 파일인가?", options: ["한글", "엑셀", "파워포인트"], answer: "B" },
-    { id: 10, part, set: 1, question: "한글 문서의 기본 저장 확장자는?", options: [".doc", ".hwp", ".txt"], answer: "B" },
-  ];
-
-  return examId === "computer" ? computerQs : [];
-}
-
 /** 시험/파트/셋에 맞는 문제 배열 반환 */
 export function getQuestions(examId: string, part: string, set: string): Question[] {
   if (examId === "bible") {
@@ -48,9 +30,7 @@ export function getQuestions(examId: string, part: string, set: string): Questio
     }
     return set === "all" ? shuffle(section) : bibleQuestionBank[p]?.[Number(set)] ?? [];
   }
-  if (examId !== "english") {
-    return generateSampleQuestions(examId, Number(part));
-  }
+  if (examId !== "english") return [];
 
   const p = parseInt(part, 10);
   const s = set === "all" ? "all" : set === "test" ? "test" : parseInt(set, 10);

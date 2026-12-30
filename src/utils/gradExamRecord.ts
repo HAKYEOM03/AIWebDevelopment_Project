@@ -1,4 +1,5 @@
 import type { GradExamRecord } from "../api/space";
+import { TEST_ITEM_LABELS } from "../data/gradExamCodes";
 
 /**
  * 학교 API 원본 레코드에서 화면에 쓸 필드를 뽑아낸다.
@@ -55,12 +56,13 @@ export function normalizeGradExamRecord(record: GradExamRecord): DisplayRecord {
 /**
  * 신청 내역을 시험 항목(testItem) 코드별로 묶는다.
  * 화면에서 "영어 졸업고사" / "성경 졸업 시험" 처럼 과목별로 나눠서 보여줄 때 쓴다.
- * 코드 순서(0,1,2,3...)대로 정렬해서 반환.
+ * TEST_ITEM_LABELS에 있는 시험만 보여주며, 코드 순서대로 정렬해서 반환.
  */
 export function groupRecordsByTestItem(records: GradExamRecord[]): [string, GradExamRecord[]][] {
   const groups = new Map<string, GradExamRecord[]>();
   for (const record of records) {
-    const key = record.testItem ?? "미확인";
+    const key = record.testItem ?? "";
+    if (!(key in TEST_ITEM_LABELS)) continue;
     const list = groups.get(key);
     if (list) {
       list.push(record);

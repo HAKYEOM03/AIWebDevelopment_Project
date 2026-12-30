@@ -68,9 +68,6 @@ export default function Carousel({ slides, current, goTo }: CarouselProps) {
             </span>
           </div>
           <div className="my-auto text-center px-2">
-            <div className={`text-5xl mb-4 filter drop-shadow-md ${muted ? "grayscale opacity-60" : ""}`}>
-              {slide.emoji}
-            </div>
             <h1 className="text-2xl md:text-3xl font-extrabold mb-2 tracking-tight leading-snug drop-shadow-sm">
               {slide.title}
             </h1>
@@ -107,7 +104,6 @@ export default function Carousel({ slides, current, goTo }: CarouselProps) {
 
       {showComingSoon && (
         <ComingSoonModal
-          icon={slide.emoji}
           name={slide.title}
           onClose={() => setShowComingSoon(false)}
         />

@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 interface CountdownTimerProps {
   examDate: Date;
   examName: string;
-  color: "blue" | "amber" | "green";
+  color: "blue" | "amber";
   /** 잠김 — 회색으로 죽이고 모든 값을 "--"로 보여준다 */
   locked?: boolean;
 }
@@ -45,9 +45,7 @@ export default function CountdownTimer({
     ? "bg-gray-400"
     : color === "blue"
     ? "bg-blue-700"
-    : color === "amber"
-    ? "bg-amber-600"
-    : "bg-green-700";
+    : "bg-amber-600";
 
   return (
     <div className={`${bgColor} text-white rounded-2xl p-4 flex flex-col gap-2 shadow-sm`}>

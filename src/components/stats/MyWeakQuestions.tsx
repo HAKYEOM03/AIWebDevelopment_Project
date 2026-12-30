@@ -17,7 +17,7 @@ export default function MyWeakQuestions({ questions, topCount, onPractice, examI
       <p className="text-xs text-gray-400 mb-4">여러 번 풀었는데 계속 틀린 문제일수록 위에 나와요.</p>
       <div className="bg-white rounded-2xl shadow-sm divide-y">
         {questions.length === 0 && (
-          <div className="text-center text-gray-400 py-10">틀린 문제가 없어요. 대단해요! 🎉</div>
+          <div className="text-center text-gray-400 py-10">틀린 문제가 없어요. 대단해요!</div>
         )}
         {questions.map((q, i) => (
           <div key={`${q.part}-${q.set}-${q.qid}`} className="p-5 flex flex-col md:flex-row md:items-center gap-3">

@@ -15,7 +15,6 @@ export default function TimeUpScreen({
   return (
     <div className="flex-1 flex items-center justify-center px-4">
       <div className="bg-white rounded-3xl shadow-lg p-10 max-w-md w-full text-center">
-        <div className="text-6xl mb-5">⏰</div>
         <h2 className="text-2xl font-bold text-gray-800 mb-3">시간 초과!</h2>
         <p className="text-gray-500 mb-2">
           {testLabel} 제한 시간이 종료되었습니다.

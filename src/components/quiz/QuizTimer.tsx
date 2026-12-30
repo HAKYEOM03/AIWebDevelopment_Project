@@ -19,7 +19,7 @@ export default function QuizTimer({ timeLeft }: QuizTimerProps) {
           : "text-red-600 bg-red-50"
       }`}
     >
-      ⏳ {formatted}
+      {formatted}
     </div>
   );
 }

@@ -16,7 +16,7 @@ export default function NoticeSection({ examId }: NoticeSectionProps) {
     <div className="bg-white rounded-2xl shadow-sm p-6">
       <div className="flex justify-between items-center mb-5">
         <h3 className="font-bold text-gray-800 text-lg flex items-center gap-2">
-          <span>📢</span> 공지사항
+          공지사항
         </h3>
       </div>
 
@@ -58,7 +58,6 @@ export default function NoticeSection({ examId }: NoticeSectionProps) {
           >
             <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-white text-lg">📢</span>
                 <span className="text-white font-bold text-lg">공지사항</span>
               </div>
               <button
